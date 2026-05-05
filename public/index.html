@@ -1,0 +1,2140 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HERMES · Painel</title>
+<link rel="manifest" href="/manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ===== TEMA DARK (default) ===== */
+[data-theme="dark"] {
+  --bg: #0a0a0a;
+  --bg2: #141414;
+  --bg3: #1a1a1a;
+  --bg4: #0f0f0f;
+  --border: #262626;
+  --border2: #333;
+  --text: #f5f0e8;
+  --text2: #a8a09a;
+  --text3: #6a6760;
+  --gold: #d4a36a;
+  --gold-dim: #8a6a44;
+  --green: #5a8a72;
+  --red: #c4554a;
+  --blue: #6a8aa8;
+  --shadow: 0 4px 16px rgba(0,0,0,0.4);
+}
+
+/* ===== TEMA LIGHT (dia) ===== */
+[data-theme="light"] {
+  --bg: #f5f1ea;
+  --bg2: #ffffff;
+  --bg3: #faf6ed;
+  --bg4: #ede6d8;
+  --border: #e0d8c8;
+  --border2: #c8bfa8;
+  --text: #2a2018;
+  --text2: #5e554a;
+  --text3: #948a7a;
+  --gold: #a87a3e;
+  --gold-dim: #d4a36a;
+  --green: #4a7a62;
+  --red: #b04540;
+  --blue: #5a7a98;
+  --shadow: 0 2px 12px rgba(60,40,20,0.08);
+}
+
+html, body { height: 100%; }
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  display: flex;
+  min-height: 100vh;
+  transition: background 0.2s, color 0.2s;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+  width: 240px;
+  background: var(--bg4);
+  border-right: 1px solid var(--border);
+  padding: 22px 14px;
+  flex-shrink: 0;
+  position: sticky; top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  display: flex; flex-direction: column;
+}
+.brand {
+  display: flex; align-items: center; gap: 12px;
+  padding: 4px 6px 22px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 14px;
+}
+.brand-logo {
+  width: 38px; height: 38px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-dim));
+  border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-weight: 800;
+  font-size: 22px;
+  color: #0a0a0a;
+  letter-spacing: -1px;
+  flex-shrink: 0;
+}
+.brand-name {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 19px;
+  color: var(--gold);
+  letter-spacing: 1px;
+}
+.brand-sub {
+  font-size: 9px;
+  color: var(--text3);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+.nav-item {
+  display: flex; align-items: center; gap: 11px;
+  padding: 10px 12px;
+  color: var(--text2);
+  cursor: pointer;
+  border-radius: 8px;
+  margin-bottom: 2px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid transparent;
+  background: none; width: 100%; text-align: left;
+  font-family: inherit;
+  transition: all 0.15s;
+}
+.nav-item:hover { background: rgba(212,163,106,0.06); color: var(--text); }
+.nav-item.active {
+  background: rgba(212,163,106,0.12);
+  color: var(--gold);
+  border-color: rgba(212,163,106,0.2);
+}
+.nav-icon { font-size: 15px; }
+.sidebar-bottom { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border); }
+.theme-toggle {
+  display: flex; align-items: center; gap: 9px;
+  padding: 10px 12px; border-radius: 8px;
+  background: var(--bg3); border: 1px solid var(--border);
+  cursor: pointer; width: 100%;
+  color: var(--text2); font-size: 12px; font-weight: 600;
+  font-family: inherit;
+  transition: all 0.15s;
+}
+.theme-toggle:hover { background: var(--bg2); color: var(--text); }
+.user-info {
+  font-size: 11px; color: var(--text3);
+  margin-top: 10px; padding: 8px 12px; line-height: 1.5;
+}
+
+/* ===== CONTENT ===== */
+.content {
+  flex: 1;
+  padding: 26px 32px;
+  overflow-y: auto;
+  max-width: calc(100vw - 240px);
+}
+.page-h {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 22px;
+  flex-wrap: wrap; gap: 14px;
+}
+.page-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px; font-weight: 700;
+  color: var(--text); letter-spacing: -0.5px;
+}
+.page-sub { font-size: 12px; color: var(--text3); margin-top: 2px; }
+
+/* ===== BUTTONS ===== */
+.btn {
+  padding: 10px 18px; border: none; border-radius: 8px;
+  font-family: inherit; font-size: 13px; font-weight: 600;
+  cursor: pointer; display: inline-flex; align-items: center; gap: 7px;
+  transition: all 0.15s;
+}
+.btn-primary { background: var(--gold); color: #0a0a0a; }
+.btn-primary:hover { background: var(--gold-dim); }
+.btn-ghost {
+  background: transparent; color: var(--text2);
+  border: 1px solid var(--border);
+}
+.btn-ghost:hover { color: var(--text); border-color: var(--border2); background: var(--bg2); }
+.btn-danger {
+  background: rgba(196,85,74,0.12); color: var(--red);
+  border: 1px solid rgba(196,85,74,0.3);
+}
+.btn-danger:hover { background: rgba(196,85,74,0.2); }
+.btn-icon {
+  padding: 7px 9px; background: transparent;
+  border: 1px solid var(--border); border-radius: 6px;
+  color: var(--text2); cursor: pointer;
+}
+.btn-icon:hover { background: var(--bg3); color: var(--text); }
+.btn-sm { padding: 6px 12px; font-size: 12px; }
+
+/* ===== CARDS ===== */
+.card {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 12px; padding: 22px; margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+.card-h {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 14px; flex-wrap: wrap; gap: 10px;
+}
+.card-t {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px; font-weight: 700; color: var(--text);
+}
+
+/* ===== STATS ===== */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px; margin-bottom: 20px;
+}
+.stat {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 12px; padding: 18px 20px;
+}
+.stat-lbl {
+  font-size: 10px; color: var(--text3);
+  letter-spacing: 1.2px; text-transform: uppercase;
+  font-weight: 600; margin-bottom: 8px;
+}
+.stat-val {
+  font-size: 26px; font-weight: 800; color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.stat-val.gold { color: var(--gold); }
+.stat-val.green { color: var(--green); }
+.stat-sub { font-size: 11px; color: var(--text3); margin-top: 4px; }
+
+/* ===== TABLES ===== */
+.tbl {
+  width: 100%; border-collapse: collapse;
+  background: var(--bg2);
+}
+.tbl th {
+  text-align: left; padding: 11px 14px;
+  background: var(--bg3); color: var(--text3);
+  font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+  border-bottom: 1px solid var(--border);
+}
+.tbl td {
+  padding: 11px 14px; border-bottom: 1px solid var(--border);
+  color: var(--text); font-size: 13px;
+}
+.tbl tr:hover td { background: var(--bg3); }
+
+/* ===== PILLS ===== */
+.pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 9px; border-radius: 100px;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.5px;
+}
+.pill.active { background: rgba(90,138,114,0.18); color: var(--green); }
+.pill.paused { background: rgba(168,160,154,0.12); color: var(--text2); }
+.pill.error { background: rgba(196,85,74,0.18); color: var(--red); }
+
+/* ===== CICLOS LIST ===== */
+.ciclo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+  gap: 14px;
+}
+.ciclo-card {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 12px; padding: 20px;
+  transition: all 0.15s; cursor: pointer;
+}
+.ciclo-card:hover { border-color: var(--gold-dim); }
+.ciclo-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px; font-weight: 700;
+  color: var(--text); margin-bottom: 6px;
+}
+.ciclo-meta { font-size: 11px; color: var(--text3); margin-bottom: 14px; }
+.progress-bar {
+  height: 4px; background: var(--bg4); border-radius: 100px;
+  overflow: hidden; margin: 10px 0;
+}
+.progress-fill {
+  height: 100%; background: linear-gradient(90deg, var(--gold), var(--green));
+  border-radius: 100px;
+}
+.ciclo-stats {
+  display: flex; gap: 14px; font-size: 11px; color: var(--text3);
+}
+.ciclo-stats b { color: var(--text); display: block; font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+
+/* ===== EDITOR DE CICLO ===== */
+.editor-h {
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--bg2); padding: 18px 24px;
+  border-radius: 12px; border: 1px solid var(--border);
+  margin-bottom: 16px; gap: 16px; flex-wrap: wrap;
+}
+.day-selector {
+  display: flex; align-items: center; gap: 10px;
+  padding: 7px 14px; background: var(--bg3);
+  border-radius: 8px; border: 1px solid var(--border);
+}
+.day-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px; font-weight: 800;
+  color: var(--gold); letter-spacing: -0.5px;
+  min-width: 80px; text-align: center;
+}
+.day-active {
+  display: inline-block; padding: 4px 10px;
+  background: rgba(212,163,106,0.15); color: var(--gold);
+  border-radius: 6px; font-size: 10px; font-weight: 700; letter-spacing: 0.5px;
+  margin-left: 10px;
+}
+
+/* ===== MENSAGEM CARDS ===== */
+.msgs-list { display: flex; flex-direction: column; gap: 6px; }
+.msg-card {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 10px; padding: 14px 16px;
+  display: flex; align-items: center; gap: 14px;
+  transition: all 0.15s;
+}
+.msg-card:hover { border-color: var(--gold-dim); }
+.msg-time {
+  font-size: 14px; font-weight: 700; color: var(--gold);
+  font-variant-numeric: tabular-nums; min-width: 56px;
+}
+.msg-icon {
+  width: 32px; height: 32px; background: var(--bg3);
+  border-radius: 8px; display: flex; align-items: center; justify-content: center;
+  font-size: 15px; flex-shrink: 0;
+}
+.msg-content { flex: 1; min-width: 0; }
+.msg-text {
+  font-size: 13px; color: var(--text); font-weight: 500;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  max-width: 480px;
+}
+.msg-meta { font-size: 10px; color: var(--text3); margin-top: 3px; display: flex; gap: 10px; }
+.msg-meta .vars-count { color: var(--green); font-weight: 600; }
+.msg-actions { display: flex; gap: 4px; flex-shrink: 0; }
+.add-msg-btn {
+  background: rgba(212,163,106,0.06); border: 2px dashed var(--gold-dim);
+  color: var(--gold); padding: 14px; width: 100%;
+  border-radius: 10px; font-family: inherit; font-size: 13px; font-weight: 700;
+  cursor: pointer; margin-top: 6px;
+}
+.add-msg-btn:hover { background: rgba(212,163,106,0.12); }
+
+/* ===== MODAL ===== */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.75); backdrop-filter: blur(6px);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 100; padding: 20px;
+}
+.modal-overlay.hidden { display: none; }
+.modal {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 14px; width: 100%; max-width: 600px;
+  max-height: 90vh; display: flex; flex-direction: column;
+}
+.modal-h {
+  padding: 20px 24px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.modal-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px; font-weight: 700; color: var(--gold);
+}
+.modal-body { padding: 22px 24px; overflow-y: auto; }
+.modal-f {
+  padding: 16px 24px; border-top: 1px solid var(--border);
+  display: flex; gap: 8px; justify-content: flex-end;
+}
+.field { margin-bottom: 16px; }
+.field-l {
+  display: block; font-size: 10px; color: var(--text3);
+  font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase;
+  margin-bottom: 7px;
+}
+.field-i, .field-t {
+  width: 100%; background: var(--bg3); border: 1px solid var(--border);
+  border-radius: 8px; padding: 11px 14px;
+  color: var(--text); font-family: inherit; font-size: 13px; outline: none;
+}
+.field-i:focus, .field-t:focus { border-color: var(--gold); }
+.field-t { min-height: 90px; resize: vertical; font-family: inherit; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.type-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.type-btn {
+  background: var(--bg3); border: 1px solid var(--border);
+  border-radius: 8px; padding: 12px 8px; text-align: center;
+  cursor: pointer; transition: all 0.15s;
+}
+.type-btn.active { border-color: var(--gold); background: rgba(212,163,106,0.08); }
+.type-btn-icon { font-size: 22px; margin-bottom: 5px; }
+.type-btn-name { font-size: 11px; font-weight: 700; color: var(--text); }
+
+/* ===== HIDDEN ===== */
+.hidden { display: none !important; }
+
+/* ===== TOAST ===== */
+.toast {
+  position: fixed; bottom: 24px; left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: var(--bg3); border: 1px solid var(--border);
+  color: var(--text); padding: 12px 20px; border-radius: 10px;
+  font-size: 13px; font-weight: 500;
+  box-shadow: var(--shadow);
+  opacity: 0; transition: all 0.3s; pointer-events: none;
+  max-width: 90vw; z-index: 200;
+}
+.toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+.toast.success { border-color: var(--green); color: var(--green); }
+.toast.error { border-color: var(--red); color: var(--red); }
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--border2); }
+
+/* ===== EMPTY STATE ===== */
+.empty {
+  text-align: center; padding: 40px 24px;
+  background: var(--bg2); border: 1px dashed var(--border);
+  border-radius: 12px; color: var(--text3);
+}
+.empty-i { font-size: 38px; margin-bottom: 10px; opacity: 0.5; }
+.empty-t { color: var(--text); font-size: 15px; font-weight: 700; margin-bottom: 5px; }
+
+/* ===== BANNER ===== */
+.banner {
+  background: rgba(212,163,106,0.07);
+  border-left: 3px solid var(--gold);
+  padding: 14px 18px; border-radius: 8px;
+  margin-bottom: 18px;
+  font-size: 13px; color: var(--text2); line-height: 1.6;
+}
+.banner strong { color: var(--gold); }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 800px) {
+  .sidebar { width: 60px; padding: 14px 8px; }
+  .nav-item span:not(.nav-icon) { display: none; }
+  .brand-name, .brand-sub { display: none; }
+  .content { max-width: calc(100vw - 60px); padding: 18px 16px; }
+  .row { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-logo">H</div>
+    <div>
+      <div class="brand-name">HERMES</div>
+      <div class="brand-sub">Telegram Suite</div>
+    </div>
+  </div>
+
+  <button class="nav-item active" onclick="show('dash', this)"><span class="nav-icon">📊</span><span>Dashboard</span></button>
+  <button class="nav-item" onclick="show('cycles', this)"><span class="nav-icon">🔁</span><span>Ciclos</span></button>
+  <button class="nav-item" onclick="show('bots', this)"><span class="nav-icon">🤖</span><span>Bots</span></button>
+  <button class="nav-item" onclick="show('chats', this)"><span class="nav-icon">💬</span><span>Grupos & Canais</span></button>
+  <button class="nav-item" onclick="show('chains', this)"><span class="nav-icon">🎭</span><span>Chains (Grupo Vivo)</span></button>
+  <button class="nav-item" onclick="show('funnels', this)"><span class="nav-icon">🤝</span><span>Funis Privados</span></button>
+  <button class="nav-item" onclick="show('media', this)"><span class="nav-icon">🎨</span><span>Mídias</span></button>
+  <button class="nav-item" onclick="show('broadcast', this)"><span class="nav-icon">📣</span><span>Broadcast</span></button>
+  <button class="nav-item" onclick="show('logs', this)"><span class="nav-icon">📜</span><span>Logs</span></button>
+  <button class="nav-item" onclick="show('config', this)"><span class="nav-icon">⚙️</span><span>Config</span></button>
+
+  <div class="sidebar-bottom">
+    <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">
+      <span id="themeIcon">🌙</span><span id="themeName">Modo Noite</span>
+    </button>
+    <div class="user-info" id="userInfo">—</div>
+    <button class="nav-item" onclick="logout()" style="margin-top:6px;color:var(--red)"><span class="nav-icon">🚪</span><span>Sair</span></button>
+  </div>
+</aside>
+
+<main class="content">
+
+<!-- ============ DASHBOARD ============ -->
+<div id="page-dash">
+  <div class="page-h">
+    <div>
+      <div class="page-title">Dashboard</div>
+      <div class="page-sub" id="dashDate">—</div>
+    </div>
+  </div>
+
+  <div class="stats-grid" id="statsGrid"></div>
+
+  <div class="card">
+    <div class="card-h"><div class="card-t">Próximas mensagens agendadas</div></div>
+    <div id="upcomingList">Carregando...</div>
+  </div>
+
+  <div class="card">
+    <div class="card-h"><div class="card-t">Últimos envios</div></div>
+    <div id="recentSent">Carregando...</div>
+  </div>
+</div>
+
+<!-- ============ CICLOS ============ -->
+<div id="page-cycles" class="hidden">
+  <div class="page-h">
+    <div>
+      <div class="page-title">Ciclos de Mensagens</div>
+      <div class="page-sub">Conjuntos de N dias que se repetem automaticamente</div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-ghost" onclick="importJson('cycle')">⬆ Importar</button>
+      <button class="btn btn-primary" onclick="openCycleModal()">+ Novo ciclo</button>
+    </div>
+  </div>
+  <input type="file" id="importCycleInput" accept=".json" hidden onchange="handleImport('cycle',this)">
+
+  <div class="banner">
+    💡 <strong>O que é um ciclo?</strong> Tu cadastra mensagens em cada um dos N dias UMA VEZ. Sistema dispara conforme horário e <strong>repete sozinho</strong> com variações. Zero copia/cola.
+  </div>
+
+  <div class="ciclo-grid" id="cyclesList">Carregando...</div>
+</div>
+
+<!-- ============ EDITOR DE CICLO ============ -->
+<div id="page-editor" class="hidden">
+  <div class="page-h">
+    <button class="btn btn-ghost" onclick="show('cycles', null)">← Voltar</button>
+    <div style="text-align:right">
+      <div class="page-title" id="editorTitle" style="font-size:22px">—</div>
+      <div class="page-sub" id="editorSub">—</div>
+    </div>
+  </div>
+
+  <div class="editor-h">
+    <div style="display:flex;align-items:center;gap:14px">
+      <button class="btn-icon" onclick="changeDay(-1)">◀</button>
+      <div class="day-selector">
+        <span style="font-size:11px;color:var(--text3);font-weight:700">EDITANDO</span>
+        <span class="day-num" id="dayNum">Dia 1</span>
+        <span style="font-size:11px;color:var(--text3)">de <span id="totalDays">15</span></span>
+      </div>
+      <button class="btn-icon" onclick="changeDay(1)">▶</button>
+      <span class="day-active" id="dayActiveTag" style="display:none">● HOJE</span>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-ghost btn-sm" onclick="duplicateDay()">📋 Duplicar dia</button>
+      <button class="btn btn-ghost btn-sm" onclick="show('cycles', null)">🚪 Voltar aos ciclos</button>
+    </div>
+  </div>
+
+  <div class="msgs-list" id="msgsList">Carregando...</div>
+  <button class="add-msg-btn" onclick="openMessageModal()">+ Adicionar mensagem nesse dia</button>
+</div>
+
+<!-- ============ BOTS ============ -->
+<div id="page-bots" class="hidden">
+  <div class="page-h">
+    <div>
+      <div class="page-title">Bots</div>
+      <div class="page-sub">Cada bot é uma personagem com nome, idade, cidade e mídias próprias</div>
+    </div>
+    <button class="btn btn-primary" onclick="openBotModal()">+ Novo bot</button>
+  </div>
+  <div class="banner">
+    💡 Crie um bot no <strong>@BotFather</strong> do Telegram, copia o token, cola aqui. Marca como <strong>"bot principal"</strong> o que vai responder /start (ex: Marina). Os outros podem ser usados em chains do grupo vivo ou pra abordagem direta.
+  </div>
+  <div id="botsList">Carregando...</div>
+</div>
+
+<!-- ============ GRUPOS & CANAIS ============ -->
+<div id="page-chats" class="hidden">
+  <div class="page-h">
+    <div>
+      <div class="page-title">Grupos & Canais</div>
+      <div class="page-sub">Destinos pra onde os bots enviam mensagens</div>
+    </div>
+    <button class="btn btn-primary" onclick="openChatModal()">+ Novo destino</button>
+  </div>
+  <div class="banner">
+    💡 Pra pegar o <strong>chat_id</strong>: adiciona o bot como admin no grupo/canal, manda uma mensagem qualquer e olha em <code>/api/chats/detect</code> ou usa @userinfobot.
+  </div>
+  <div id="chatsList">Carregando...</div>
+</div>
+
+<!-- ============ MODAL MODERAÇÃO ============ -->
+<div id="modModal" class="modal-bg hidden" onclick="if(event.target===this)closeModModal()">
+  <div class="modal" style="max-width:600px;max-height:90vh;overflow-y:auto">
+    <div class="modal-h"><span>🛡️ Moderação automática</span><button class="modal-x" onclick="closeModModal()">×</button></div>
+    <input type="hidden" id="modChatId">
+
+    <div class="field">
+      <label class="field-label">BOT MODERADOR</label>
+      <div style="font-size:11px;color:var(--text3);margin:4px 0 6px">Precisa ser admin do grupo com permissão de deletar mensagens e banir</div>
+      <select id="modBotId" class="inp"><option value="">Sem moderador</option></select>
+    </div>
+
+    <div class="field" style="margin-top:16px">
+      <label class="field-label">CHANCES ANTES DO BAN</label>
+      <div style="font-size:11px;color:var(--text3);margin:4px 0 6px">Número de vezes que o lead pode infringir a lista progressiva antes de ser banido</div>
+      <input type="number" id="modMaxWarnings" class="inp" min="1" max="10" value="2">
+    </div>
+
+    <div class="field" style="margin-top:16px">
+      <label class="field-label">🔇 LISTA SILENCIOSA — só apaga (uma por linha)</label>
+      <div style="font-size:11px;color:var(--text3);margin:4px 0 6px">Mensagem apagada instantaneamente, sem aviso, sem warning. Ideal para links, pix, etc.</div>
+      <textarea id="modSoftList" rows="5" style="width:100%;background:var(--input-bg);border:1px solid var(--border);border-radius:8px;padding:12px;color:var(--text);font-family:inherit;font-size:13px;resize:vertical" placeholder="http://&#10;https://&#10;pix&#10;pagamento&#10;t.me/"></textarea>
+    </div>
+
+    <div class="field" style="margin-top:16px">
+      <label class="field-label">⚠️ LISTA PROGRESSIVA — apaga + avisa + bane (uma por linha)</label>
+      <div style="font-size:11px;color:var(--text3);margin:4px 0 6px">Apaga a mensagem, envia aviso no PV e bane após esgotar as chances</div>
+      <textarea id="modHardList" rows="5" style="width:100%;background:var(--input-bg);border:1px solid var(--border);border-radius:8px;padding:12px;color:var(--text);font-family:inherit;font-size:13px;resize:vertical" placeholder="palavra proibida&#10;outra palavra"></textarea>
+    </div>
+
+    <div class="field" style="margin-top:16px">
+      <label class="field-label">MENSAGEM DE AVISO NO PV</label>
+      <div style="font-size:11px;color:var(--text3);margin:4px 0 6px">Use <code>{nome}</code> e <code>{chances_restantes}</code>. Se vazio usa mensagem padrão.</div>
+      <textarea id="modWarningMsg" rows="4" style="width:100%;background:var(--input-bg);border:1px solid var(--border);border-radius:8px;padding:12px;color:var(--text);font-family:inherit;font-size:13px;resize:vertical" placeholder="⚠️ Oi {nome}, sua mensagem foi removida. Você ainda tem {chances_restantes} chance(s) antes de ser removido permanentemente."></textarea>
+    </div>
+
+    <div style="display:flex;gap:10px;margin-top:20px">
+      <button class="btn btn-ghost" style="flex:1" onclick="closeModModal()">Cancelar</button>
+      <button class="btn btn-primary" style="flex:1" onclick="saveMod()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MODAL TROCAR TOKEN ============ -->
+<div id="replaceTokenModal" class="modal-bg hidden" onclick="if(event.target===this)closeReplaceTokenModal()">
+  <div class="modal" style="max-width:480px">
+    <div class="modal-h"><span>🔄 Trocar Token do Bot</span><button class="modal-x" onclick="closeReplaceTokenModal()">×</button></div>
+    <input type="hidden" id="replaceTokenBotId">
+    <div class="field">
+      <label class="field-label">NOVO TOKEN</label>
+      <div style="font-size:11px;color:var(--text3);margin:4px 0 8px">Crie um novo bot no @BotFather e cole o token aqui. Todos os funis e ciclos continuam funcionando.</div>
+      <input type="text" id="replaceTokenValue" class="inp" placeholder="123456:ABC-DEF..." style="margin-top:6px;font-family:monospace">
+    </div>
+    <div style="display:flex;gap:10px;margin-top:20px">
+      <button class="btn btn-ghost" style="flex:1" onclick="closeReplaceTokenModal()">Cancelar</button>
+      <button class="btn btn-primary" style="flex:1" onclick="doReplaceToken()">Trocar Token</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MODAL BOAS-VINDAS ============ -->
+<div id="welcomeModal" class="modal-bg hidden" onclick="if(event.target===this)closeWelcomeModal()">
+  <div class="modal" style="max-width:560px">
+    <div class="modal-h"><span>🎉 Boas-vindas automáticas</span><button class="modal-x" onclick="closeWelcomeModal()">×</button></div>
+    <input type="hidden" id="welcomeChatId">
+    <div class="field">
+      <label class="field-label">ATIVAR BOAS-VINDAS</label>
+      <label style="display:flex;align-items:center;gap:10px;margin-top:8px;cursor:pointer">
+        <input type="checkbox" id="welcomeEnabled" style="width:18px;height:18px">
+        <span style="font-size:14px">Enviar boas-vindas quando alguém entrar no grupo</span>
+      </label>
+    </div>
+    <div class="field" style="margin-top:16px">
+      <label class="field-label">QUANTOS BOTS DAM BOAS-VINDAS (1-10)</label>
+      <input type="number" id="welcomeBotCount" class="inp" min="1" max="10" value="4" style="margin-top:6px">
+    </div>
+    <div class="field" style="margin-top:16px">
+      <label class="field-label">MENSAGENS (uma por linha, use {nome})</label>
+      <div style="font-size:11px;color:var(--text3);margin:4px 0 8px">Se deixar vazio usa as mensagens padrão. Cada linha = uma mensagem de um bot diferente.</div>
+      <textarea id="welcomeMessages" rows="8" style="width:100%;background:var(--input-bg);border:1px solid var(--border);border-radius:8px;padding:12px;color:var(--text);font-family:inherit;font-size:13px;resize:vertical" placeholder="Bem-vindo(a) {nome}! 🔥&#10;Oi {nome}! Seja bem-vindo(a) 😍&#10;Oii {nome}! Aqui é sempre animado 🥰&#10;Bem-vindo(a) {nome}! Se apresenta aí 📸&#10;Boa vinda {nome}! 🎉 De onde você é?"></textarea>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:20px">
+      <button class="btn btn-ghost" style="flex:1" onclick="closeWelcomeModal()">Cancelar</button>
+      <button class="btn btn-primary" style="flex:1" onclick="saveWelcome()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ BROADCAST ============ -->
+<div id="page-broadcast" class="hidden">
+  <div class="page-h">
+    <div>
+      <div class="page-title">Broadcast</div>
+      <div class="page-sub">Envie mensagens para todos os leads ou para um grupo</div>
+    </div>
+  </div>
+  <div class="banner">
+    💡 <strong>Privado:</strong> envia para todos que deram /start no bot selecionado. <strong>Grupo:</strong> um bot envia no grupo. Suporta <code>{nome}</code> no modo privado.
+  </div>
+  <div class="card" style="max-width:640px">
+
+    <div class="field">
+      <label class="field-label">TIPO DE MENSAGEM</label>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer"><input type="radio" name="bcType" value="text" onchange="bcTypeToggle()" checked> 💬 Texto</label>
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer"><input type="radio" name="bcType" value="photo" onchange="bcTypeToggle()"> 🖼️ Imagem</label>
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer"><input type="radio" name="bcType" value="video" onchange="bcTypeToggle()"> 🎥 Vídeo</label>
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer"><input type="radio" name="bcType" value="audio" onchange="bcTypeToggle()"> 🎵 Áudio</label>
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer"><input type="radio" name="bcType" value="voice" onchange="bcTypeToggle()"> 🎙️ Voice</label>
+      </div>
+    </div>
+
+    <div class="field" style="margin-top:16px">
+      <label class="field-label">TEXTO / LEGENDA <span id="bcTextRequired" style="color:var(--red)">*</span></label>
+      <textarea id="bcText" rows="4" style="width:100%;background:var(--input-bg);border:1px solid var(--border);border-radius:8px;padding:12px;color:var(--text);font-family:inherit;font-size:14px;resize:vertical" placeholder="Digite a mensagem... Use {nome} para personalizar"></textarea>
+    </div>
+
+    <div id="bcMediaField" style="margin-top:16px;display:none">
+      <label class="field-label">MÍDIA</label>
+      <div style="display:flex;gap:8px;margin-top:6px;align-items:center">
+        <select id="bcMediaSelect" class="inp" style="flex:1"><option value="">Selecione da biblioteca...</option></select>
+        <span style="color:var(--text3);font-size:12px">ou</span>
+        <input type="text" id="bcMediaUrl" class="inp" style="flex:1" placeholder="URL direta (https://...)">
+      </div>
+    </div>
+
+    <div id="bcButtonsField" style="margin-top:16px">
+      <label class="field-label">BOTÕES INLINE (opcional)</label>
+      <div style="font-size:11px;color:var(--text3);margin:4px 0 6px">Formato JSON. Ex: <code>[{"text":"Entrar","url":"https://..."}]</code></div>
+      <input type="text" id="bcButtons" class="inp" placeholder='[{"text":"Ver oferta","url":"https://..."}]'>
+    </div>
+
+    <div class="field" style="margin-top:20px">
+      <label class="field-label">DESTINO</label>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px">
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="radio" name="bcDest" value="private" onchange="bcToggle()" checked> 👤 Privado (leads do bot)</label>
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="radio" name="bcDest" value="group" onchange="bcToggle()"> 👥 Grupo</label>
+      </div>
+    </div>
+
+    <div id="bcPrivateFields" style="margin-top:12px">
+      <label class="field-label">BOT DE ACESSO</label>
+      <select id="bcBotId" class="inp" style="margin-top:6px"><option value="">Carregando...</option></select>
+    </div>
+    <div id="bcGroupFields" style="margin-top:12px;display:none">
+      <div class="field">
+        <label class="field-label">BOT QUE VAI ENVIAR</label>
+        <select id="bcGroupBotId" class="inp" style="margin-top:6px"><option value="">Carregando...</option></select>
+      </div>
+      <div class="field" style="margin-top:12px">
+        <label class="field-label">GRUPO DESTINO</label>
+        <select id="bcChatId" class="inp" style="margin-top:6px"><option value="">Carregando...</option></select>
+      </div>
+    </div>
+
+    <button class="btn btn-primary" style="margin-top:20px;width:100%" onclick="sendBroadcast()">📣 Enviar Broadcast</button>
+  </div>
+</div>
+
+<!-- ============ CHAINS ============ -->
+<div id="page-chains" class="hidden">
+  <div class="page-h">
+    <div>
+      <div class="page-title">Chains de Conversa</div>
+      <div class="page-sub">Sequências de bots conversando entre si no grupo vivo</div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-ghost" onclick="importJson('chain')">⬆ Importar</button>
+      <button class="btn btn-primary" onclick="openChainModal()">+ Nova chain</button>
+    </div>
+  </div>
+  <input type="file" id="importChainInput" accept=".json" hidden onchange="handleImport('chain',this)">
+  <div class="banner">
+    💡 Cada chain é uma <strong>conversa pré-roteirizada</strong> entre bots. Ex: "Sextou" — Bot A: "gente sextou 🥳" → 3min depois Bot B: "vamo sair?" → 5min depois Bot C: "kkk doidas".
+  </div>
+  <div id="chainsList">Carregando...</div>
+</div>
+
+<!-- ============ FUNNELS ============ -->
+<div id="page-funnels" class="hidden">
+  <div class="page-h">
+    <div>
+      <div class="page-title">Funis Privados</div>
+      <div class="page-sub">Fluxos de atendimento quando alguém manda /start no bot</div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-ghost" onclick="importJson('funnel')">⬆ Importar</button>
+      <button class="btn btn-primary" onclick="openFunnelModal()">+ Novo funil</button>
+    </div>
+  </div>
+  <input type="file" id="importFunnelInput" accept=".json" hidden onchange="handleImport('funnel',this)">
+  <div id="funnelsList">Carregando...</div>
+</div>
+
+<!-- ============ FUNNEL EDITOR ============ -->
+<div id="page-funnel-editor" class="hidden">
+  <div class="page-h">
+    <button class="btn btn-ghost" onclick="show('funnels', null)">← Voltar</button>
+    <div style="text-align:right">
+      <div class="page-title" id="funnelEditorTitle" style="font-size:22px">—</div>
+      <div class="page-sub" id="funnelEditorSub">—</div>
+    </div>
+  </div>
+  <div class="msgs-list" id="funnelStepsList">Carregando...</div>
+  <button class="add-msg-btn" onclick="openFunnelStepModal()">+ Adicionar passo</button>
+</div>
+
+<!-- ============ MÍDIAS ============ -->
+<div id="page-media" class="hidden">
+  <div class="page-h">
+    <div>
+      <div class="page-title">Biblioteca de Mídias</div>
+      <div class="page-sub">Reuse fotos, vídeos e áudios em qualquer ciclo ou funil</div>
+    </div>
+    <button class="btn btn-primary" onclick="openMediaUpload()">+ Upload</button>
+  </div>
+  <input type="file" id="mediaUploadInput" hidden onchange="uploadMedia(this)">
+  <div id="mediaList">Carregando...</div>
+</div>
+
+<!-- ============ LOGS ============ -->
+<div id="page-logs" class="hidden">
+  <div class="page-h">
+    <div>
+      <div class="page-title">Logs do sistema</div>
+      <div class="page-sub">Últimas 100 atividades</div>
+    </div>
+    <button class="btn btn-ghost btn-sm" onclick="loadLogs()">↻ Atualizar</button>
+  </div>
+  <div id="logsList">Carregando...</div>
+</div>
+
+<!-- ============ CONFIG ============ -->
+<div id="page-config" class="hidden">
+  <div class="page-h"><div class="page-title">Configurações</div></div>
+  <div class="card">
+    <div class="card-h"><div class="card-t">Webhook URLs</div></div>
+    <div class="field">
+      <label class="field-l">Webhook Kirvano (cole na Kirvano)</label>
+      <input type="text" class="field-i" id="cfgKirvanoUrl" readonly>
+    </div>
+    <div class="field">
+      <label class="field-l">Token de webhook do Telegram</label>
+      <input type="text" class="field-i" id="cfgTelegramToken" readonly>
+    </div>
+    <div class="field">
+      <label class="field-l">APP_URL (variável de ambiente)</label>
+      <input type="text" class="field-i" id="cfgAppUrl" readonly>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-h"><div class="card-t">Mudar senha</div></div>
+    <div class="field">
+      <label class="field-l">Senha atual</label>
+      <input type="password" class="field-i" id="cfgCurrentPwd">
+    </div>
+    <div class="field">
+      <label class="field-l">Nova senha (mínimo 6 caracteres)</label>
+      <input type="password" class="field-i" id="cfgNewPwd">
+    </div>
+    <button class="btn btn-primary" onclick="changePassword()">Salvar nova senha</button>
+  </div>
+</div>
+
+</main>
+
+<!-- ============ MODAIS ============ -->
+
+<!-- Modal: Bot -->
+<div class="modal-overlay hidden" id="botModal">
+  <div class="modal">
+    <div class="modal-h">
+      <div class="modal-title" id="botModalTitle">Novo Bot</div>
+      <button class="btn-icon" onclick="closeModal('botModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="botId">
+      <div class="field">
+        <label class="field-l">Token do bot (do @BotFather)</label>
+        <input type="text" class="field-i" id="botToken" placeholder="123456:ABC-DEF...">
+      </div>
+      <div class="row">
+        <div class="field">
+          <label class="field-l">Nome (personagem)</label>
+          <input type="text" class="field-i" id="botName" placeholder="Marina">
+        </div>
+        <div class="field">
+          <label class="field-l">Idade</label>
+          <input type="number" class="field-i" id="botIdade" placeholder="24">
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label class="field-l">Cidade</label>
+          <input type="text" class="field-i" id="botCidade" placeholder="São Paulo">
+        </div>
+        <div class="field">
+          <label class="field-l">Profissão</label>
+          <input type="text" class="field-i" id="botProfissao" placeholder="Modelo">
+        </div>
+      </div>
+      <div class="field">
+        <label class="field-l">Vibe / personalidade</label>
+        <input type="text" class="field-i" id="botVibe" placeholder="Sensual, divertida, atenciosa">
+      </div>
+      <div class="field">
+        <label class="field-l">Bio / Sobre</label>
+        <textarea class="field-t" id="botBio" placeholder="Curta descrição da personagem..."></textarea>
+      </div>
+      <div class="row">
+        <label style="display:flex;gap:8px;align-items:center;font-size:13px;color:var(--text2);cursor:pointer">
+          <input type="checkbox" id="botMain"> Bot principal (responde /start)
+        </label>
+        <label style="display:flex;gap:8px;align-items:center;font-size:13px;color:var(--text2);cursor:pointer">
+          <input type="checkbox" id="botOutreach"> Bot de abordagem direta
+        </label>
+      </div>
+    </div>
+    <div class="modal-f">
+      <button class="btn btn-ghost" onclick="closeModal('botModal')">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveBot()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Chat -->
+<div class="modal-overlay hidden" id="chatModal">
+  <div class="modal">
+    <div class="modal-h">
+      <div class="modal-title">Novo Grupo / Canal</div>
+      <button class="btn-icon" onclick="closeModal('chatModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="chatIdField">
+      <div class="field">
+        <label class="field-l">Nome</label>
+        <input type="text" class="field-i" id="chatName" placeholder="Canal Membros VIP 2.0">
+      </div>
+      <div class="field">
+        <label class="field-l">Chat ID do Telegram (negativo)</label>
+        <input type="text" class="field-i" id="chatTelegramId" placeholder="-1001234567890">
+      </div>
+      <div class="field">
+        <label class="field-l">Tipo</label>
+        <select class="field-i" id="chatType">
+          <option value="channel">Canal (só admin posta)</option>
+          <option value="group">Grupo (membros conversam)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="field-l">Link de convite (opcional)</label>
+        <input type="text" class="field-i" id="chatInvite" placeholder="https://t.me/+...">
+      </div>
+      <div class="field">
+        <label class="field-l">Descrição (opcional)</label>
+        <textarea class="field-t" id="chatDesc"></textarea>
+      </div>
+    </div>
+    <div class="modal-f">
+      <button class="btn btn-ghost" onclick="closeModal('chatModal')">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveChat()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Cycle -->
+<div class="modal-overlay hidden" id="cycleModal">
+  <div class="modal">
+    <div class="modal-h">
+      <div class="modal-title">Novo Ciclo</div>
+      <button class="btn-icon" onclick="closeModal('cycleModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="cycleId">
+      <div class="field">
+        <label class="field-l">Nome</label>
+        <input type="text" class="field-i" id="cycleName" placeholder="Canal Principal">
+      </div>
+      <div class="row">
+        <div class="field">
+          <label class="field-l">Total de dias</label>
+          <input type="number" class="field-i" id="cycleTotalDays" value="15" min="1" max="365">
+        </div>
+        <div class="field">
+          <label class="field-l">Variação de horário (±min)</label>
+          <input type="number" class="field-i" id="cycleShuffle" value="5" min="0" max="60">
+        </div>
+      </div>
+      <div class="field">
+        <label class="field-l">Grupo / Canal destino</label>
+        <select class="field-i" id="cycleChat"></select>
+      </div>
+      <div class="field">
+        <label class="field-l">Tipo</label>
+        <select class="field-i" id="cycleType">
+          <option value="channel">Canal (1 bot envia tudo)</option>
+          <option value="group_vivo">Grupo Vivo (vários bots, conteúdo aleatório)</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-f">
+      <button class="btn btn-ghost" onclick="closeModal('cycleModal')">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveCycle()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Mensagem do ciclo -->
+<div class="modal-overlay hidden" id="msgModal">
+  <div class="modal">
+    <div class="modal-h">
+      <div class="modal-title">Nova Mensagem</div>
+      <button class="btn-icon" onclick="closeModal('msgModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="msgId">
+      <div class="row">
+        <div class="field">
+          <label class="field-l">Horário (HH:MM)</label>
+          <input type="time" class="field-i" id="msgTime">
+        </div>
+        <div class="field">
+          <label class="field-l">Bot que envia</label>
+          <select class="field-i" id="msgBot"></select>
+        </div>
+      </div>
+      <div class="field">
+        <label class="field-l">Tipo</label>
+        <div class="type-grid">
+          <div class="type-btn active" data-type="text" onclick="selectType('text')"><div class="type-btn-icon">💬</div><div class="type-btn-name">Texto</div></div>
+          <div class="type-btn" data-type="photo" onclick="selectType('photo')"><div class="type-btn-icon">📸</div><div class="type-btn-name">Foto</div></div>
+          <div class="type-btn" data-type="video" onclick="selectType('video')"><div class="type-btn-icon">🎬</div><div class="type-btn-name">Vídeo</div></div>
+          <div class="type-btn" data-type="voice" onclick="selectType('voice')"><div class="type-btn-icon">🎵</div><div class="type-btn-name">Voice</div></div>
+          <div class="type-btn" data-type="audio" onclick="selectType('audio')"><div class="type-btn-icon">🔊</div><div class="type-btn-name">Áudio</div></div>
+          <div class="type-btn" data-type="poll" onclick="selectType('poll')"><div class="type-btn-icon">📊</div><div class="type-btn-name">Enquete</div></div>
+        </div>
+      </div>
+      <div class="field" id="fieldMedia" style="display:none">
+        <label class="field-l">URL da mídia (ou usa biblioteca)</label>
+        <input type="text" class="field-i" id="msgMediaUrl" placeholder="https://...">
+        <button class="btn btn-ghost btn-sm" style="margin-top:6px" onclick="pickMedia()">📁 Da biblioteca</button>
+      </div>
+      <div class="field" id="fieldText">
+        <label class="field-l">Texto / Legenda</label>
+        <textarea class="field-t" id="msgText" placeholder="Bom dia amores..."></textarea>
+      </div>
+      <div class="field" id="fieldPoll" style="display:none">
+        <label class="field-l">Pergunta da enquete</label>
+        <input type="text" class="field-i" id="msgPollQ" placeholder="O que vocês querem hoje?">
+        <label class="field-l" style="margin-top:10px">Opções (uma por linha)</label>
+        <textarea class="field-t" id="msgPollOpts" placeholder="Foto safada&#10;Vídeo da rotina&#10;Áudio íntimo"></textarea>
+      </div>
+      <div class="field" style="background:rgba(212,163,106,0.05);border:1px dashed var(--gold-dim);border-radius:10px;padding:14px">
+        <label class="field-l" style="color:var(--gold)">🎲 Variações (opcional)</label>
+        <textarea class="field-t" id="msgVariations" placeholder="Versão 2 do texto&#10;Versão 3 do texto" style="min-height:60px"></textarea>
+        <div style="font-size:10px;color:var(--text3);margin-top:6px">Uma versão por linha. Sistema escolhe random a cada loop.</div>
+      </div>
+    </div>
+    <div class="modal-f">
+      <button class="btn btn-ghost" onclick="closeModal('msgModal')">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveMessage()">Salvar mensagem</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Funnel -->
+<div class="modal-overlay hidden" id="funnelModal">
+  <div class="modal">
+    <div class="modal-h">
+      <div class="modal-title">Novo Funil</div>
+      <button class="btn-icon" onclick="closeModal('funnelModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="funnelId">
+      <div class="field">
+        <label class="field-l">Nome</label>
+        <input type="text" class="field-i" id="funnelName" placeholder="Boas-vindas Marina">
+      </div>
+      <div class="field">
+        <label class="field-l">Bot</label>
+        <select class="field-i" id="funnelBot"></select>
+      </div>
+      <div class="field">
+        <label class="field-l">Trigger</label>
+        <select class="field-i" id="funnelTrigger">
+          <option value="start_command">Comando /start</option>
+          <option value="kirvano_paid">Após pagamento Kirvano</option>
+          <option value="manual">Manual (botão inline)</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-f">
+      <button class="btn btn-ghost" onclick="closeModal('funnelModal')">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveFunnel()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Funnel Step -->
+<div class="modal-overlay hidden" id="funnelStepModal">
+  <div class="modal">
+    <div class="modal-h">
+      <div class="modal-title">Passo do Funil</div>
+      <button class="btn-icon" onclick="closeModal('funnelStepModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="stepId">
+      <div class="field">
+        <label class="field-l">Tipo</label>
+        <select class="field-i" id="stepType">
+          <option value="text">💬 Texto</option>
+          <option value="photo">📸 Foto</option>
+          <option value="video">🎬 Vídeo</option>
+          <option value="voice">🎵 Voice (gravado)</option>
+          <option value="audio">🔊 Áudio</option>
+          <option value="typing">⌨️ Simular digitando</option>
+          <option value="wait_reply">⏸ Esperar resposta</option>
+        </select>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label class="field-l">Delay antes (segundos)</label>
+          <input type="number" class="field-i" id="stepDelay" value="0" min="0">
+        </div>
+        <div class="field">
+          <label class="field-l">"Digitando..." (segundos)</label>
+          <input type="number" class="field-i" id="stepTyping" value="0" min="0">
+        </div>
+      </div>
+      <div class="field">
+        <label class="field-l">Texto (variáveis: {nome} {cidade} {bot_nome})</label>
+        <textarea class="field-t" id="stepText"></textarea>
+      </div>
+      <div class="field">
+        <label class="field-l">URL da mídia (se aplicável)</label>
+        <input type="text" class="field-i" id="stepMediaUrl">
+      </div>
+      <div class="field">
+        <label class="field-l">Botões inline (JSON)</label>
+        <textarea class="field-t" id="stepButtons" placeholder='[{"text":"Quero entrar","url":"https://..."},{"text":"Premium","callback_data":"funnel:2"}]' style="min-height:60px;font-family:monospace;font-size:11px"></textarea>
+      </div>
+    </div>
+    <div class="modal-f">
+      <button class="btn btn-ghost" onclick="closeModal('funnelStepModal')">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveFunnelStep()">Salvar passo</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Chain -->
+<div class="modal-overlay hidden" id="chainModal">
+  <div class="modal">
+    <div class="modal-h"><div class="modal-title">Nova Chain</div><button class="btn-icon" onclick="closeModal('chainModal')">✕</button></div>
+    <div class="modal-body">
+      <input type="hidden" id="chainId">
+      <div class="field"><label class="field-l">Nome</label><input type="text" class="field-i" id="chainName" placeholder="Sextou"></div>
+      <div class="field"><label class="field-l">Grupo destino</label><select class="field-i" id="chainChat"></select></div>
+      <div class="field"><label class="field-l">Descrição</label><textarea class="field-t" id="chainDesc"></textarea></div>
+    </div>
+    <div class="modal-f">
+      <button class="btn btn-ghost" onclick="closeModal('chainModal')">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveChain()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ============================================================
+// HELPERS
+// ============================================================
+async function api(path, opts = {}) {
+    const r = await fetch(path, {
+        ...opts,
+        headers: { 'Content-Type': 'application/json', ...(opts.headers || {}) },
+        credentials: 'same-origin'
+    });
+    if (r.status === 401) { location.href = '/login'; return null; }
+    return r.json();
+}
+function toast(msg, type = '') {
+    const t = document.getElementById('toast');
+    t.textContent = msg; t.className = 'toast show ' + type;
+    setTimeout(() => t.className = 'toast', 2500);
+}
+function escHtml(s) { return s == null ? '' : String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function confirmar(msg) { return confirm(msg); }
+
+const TYPE_ICONS = { text: '💬', photo: '📸', video: '🎬', voice: '🎵', audio: '🔊', poll: '📊', typing: '⌨️', wait_reply: '⏸' };
+
+// ============================================================
+// THEME (DIA / NOITE)
+// ============================================================
+function setTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('hermes_theme', theme);
+    document.getElementById('themeIcon').textContent = theme === 'dark' ? '🌙' : '☀️';
+    document.getElementById('themeName').textContent = theme === 'dark' ? 'Modo Noite' : 'Modo Dia';
+}
+function toggleTheme() {
+    const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+    setTheme(cur === 'dark' ? 'light' : 'dark');
+}
+const savedTheme = localStorage.getItem('hermes_theme') || 'dark';
+setTheme(savedTheme);
+
+// ============================================================
+// ROUTING
+// ============================================================
+function show(page, btn) {
+    ['dash','cycles','editor','bots','chats','chains','funnels','funnel-editor','media','logs','config','broadcast'].forEach(p => {
+        document.getElementById('page-' + p)?.classList.add('hidden');
+    });
+    document.getElementById('page-' + page)?.classList.remove('hidden');
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    const loaders = { dash: loadDashboard, cycles: loadCycles, bots: loadBots, chats: loadChats,
+        chains: loadChains, funnels: loadFunnels, media: loadMedia, logs: loadLogs, config: loadConfig,
+        broadcast: loadBroadcast };
+    if (loaders[page]) loaders[page]();
+}
+
+async function logout() {
+    await api('/api/auth/logout', { method: 'POST' });
+    location.href = '/login';
+}
+
+// ============================================================
+// DASHBOARD
+// ============================================================
+async function loadDashboard() {
+    const d = await api('/api/dashboard');
+    if (!d) return;
+    document.getElementById('dashDate').textContent = `Hoje · ${new Date().toLocaleDateString('pt-BR')}`;
+    document.getElementById('statsGrid').innerHTML = `
+        <div class="stat"><div class="stat-lbl">Mensagens hoje</div><div class="stat-val gold">${d.messages_sent||0}</div><div class="stat-sub">${d.messages_failed||0} falharam</div></div>
+        <div class="stat"><div class="stat-lbl">Bots ativos</div><div class="stat-val">${d.total_bots||0}</div></div>
+        <div class="stat"><div class="stat-lbl">Ciclos rodando</div><div class="stat-val">${d.total_cycles||0}</div></div>
+        <div class="stat"><div class="stat-lbl">Conversas (privado)</div><div class="stat-val">${d.total_conversations||0}</div></div>
+        <div class="stat"><div class="stat-lbl">Pendentes outreach</div><div class="stat-val">${d.pending_outreach||0}</div></div>
+        <div class="stat"><div class="stat-lbl">Vendas Kirvano hoje</div><div class="stat-val green">R$ ${(d.kirvano_revenue||0).toFixed(2).replace('.',',')}</div><div class="stat-sub">${d.kirvano_sales||0} vendas</div></div>
+    `;
+    const upcoming = d.upcoming_messages || [];
+    document.getElementById('upcomingList').innerHTML = upcoming.length
+        ? upcoming.map(m => `<div style="padding:8px 0;border-bottom:1px solid var(--border);display:flex;gap:14px;align-items:center"><span style="color:var(--gold);font-weight:700">${m.time_hhmm}</span> ${TYPE_ICONS[m.type]||''} <span style="flex:1;color:var(--text2)">${escHtml(m.text||m.type).substring(0, 60)}</span> <span style="font-size:11px;color:var(--text3)">${escHtml(m.bot_name||'—')} → ${escHtml(m.chat_name||'—')}</span></div>`).join('')
+        : '<div class="empty"><div class="empty-i">📭</div><div class="empty-t">Nenhuma mensagem agendada</div></div>';
+    const recent = await api('/api/sent-recent?limit=10');
+    document.getElementById('recentSent').innerHTML = (recent && recent.length)
+        ? recent.map(s => `<div style="padding:8px 0;border-bottom:1px solid var(--border);display:flex;gap:14px;align-items:center;font-size:12px"><span style="color:var(--text3)">${new Date(s.sent_at).toLocaleTimeString('pt-BR').substring(0,5)}</span> ${s.status==='success'?'✅':'❌'} <span style="flex:1;color:var(--text2)">${escHtml(s.cycle_name||'—')} · ${escHtml(s.bot_name||'—')} → ${escHtml(s.chat_name||'—')}</span></div>`).join('')
+        : '<div class="empty"><div class="empty-i">⏳</div><div class="empty-t">Sem envios ainda</div></div>';
+}
+
+// ============================================================
+// CICLOS
+// ============================================================
+async function loadCycles() {
+    const cycles = await api('/api/cycles');
+    if (!cycles) return;
+    const el = document.getElementById('cyclesList');
+    if (!cycles.length) {
+        el.innerHTML = '<div class="empty"><div class="empty-i">🔁</div><div class="empty-t">Nenhum ciclo criado</div><div>Crie seu primeiro ciclo de 15 dias clicando em "+ Novo ciclo"</div></div>';
+        return;
+    }
+    el.innerHTML = cycles.map(c => {
+        const pct = (c.current_day / c.total_days) * 100;
+        return `<div class="ciclo-card" onclick="openEditor(${c.id})">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px">
+                <div><div class="ciclo-name">${escHtml(c.name)}</div><div class="ciclo-meta">${escHtml(c.chat_name||'sem destino')} · ${c.type==='channel'?'Canal':'Grupo Vivo'}</div></div>
+                <div style="display:flex;gap:6px;align-items:center">
+                  <button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();exportItem('cycle',${c.id})">⬇ Exportar</button>
+                  <button class="btn btn-ghost btn-sm" style="color:#e55;" onclick="event.stopPropagation();deleteCycle(${c.id})">🗑 Excluir</button>
+                  <span class="pill ${c.ativo?'active':'paused'}">${c.ativo?'● ATIVO':'⏸ PAUSADO'}</span>
+                </div>
+            </div>
+            <div style="font-size:12px;color:var(--text2)">Hoje é o <span style="color:var(--gold);font-weight:700">Dia ${c.current_day} de ${c.total_days}</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+            <div class="ciclo-stats">
+                <div><b>${c.total_messages||0}</b><span>mensagens</span></div>
+                <div><b>${c.days_with_messages||0}</b><span>dias preenchidos</span></div>
+                <div><b>${c.member_count||0}</b><span>membros</span></div>
+            </div>
+        </div>`;
+    }).join('');
+}
+
+// ============================================================
+// EDITOR DE CICLO
+// ============================================================
+let currentCycle = null, currentDay = 1;
+async function openEditor(cycleId) {
+    currentCycle = await api('/api/cycles/' + cycleId);
+    if (!currentCycle) return;
+    currentDay = currentCycle.current_day || 1;
+    document.getElementById('editorTitle').textContent = currentCycle.name;
+    document.getElementById('editorSub').textContent = `${currentCycle.total_days} dias · ${currentCycle.total_messages||0} mensagens · ${currentCycle.chat_name||''}`;
+    document.getElementById('totalDays').textContent = currentCycle.total_days;
+    show('editor', null);
+    renderDay();
+}
+async function renderDay() {
+    if (!currentCycle) return;
+    document.getElementById('dayNum').textContent = 'Dia ' + currentDay;
+    document.getElementById('dayActiveTag').style.display = (currentDay === currentCycle.current_day) ? 'inline-block' : 'none';
+    const messages = await api(`/api/cycles/${currentCycle.id}/messages?day=${currentDay}`);
+    const list = document.getElementById('msgsList');
+    if (!messages || !messages.length) {
+        list.innerHTML = '<div class="empty"><div class="empty-i">📭</div><div class="empty-t">Sem mensagens nesse dia</div><div>Adicione a primeira clicando no botão abaixo</div></div>';
+        return;
+    }
+    list.innerHTML = messages.map(m => {
+        let varCount = 0;
+        try { varCount = (JSON.parse(m.variations || '[]')).length; } catch(e) {}
+        return `<div class="msg-card">
+            <span class="msg-time">${m.time_hhmm}</span>
+            <div class="msg-icon">${TYPE_ICONS[m.type]||'💬'}</div>
+            <div class="msg-content">
+                <div class="msg-text">${escHtml(m.text || m.poll_question || `[${m.type}]`)}</div>
+                <div class="msg-meta"><span>${escHtml(m.bot_name||'sem bot')}</span>${varCount?`<span class="vars-count">🎲 ${varCount} variações</span>`:''}${m.media_url?'<span>📎 com mídia</span>':''}</div>
+            </div>
+            <div class="msg-actions">
+                <button class="btn-icon" onclick="testSendMsg(${m.id})" title="Enviar teste agora">▶</button>
+                <button class="btn-icon" onclick="editMsg(${m.id})" title="Editar">✏️</button>
+                <button class="btn-icon" onclick="deleteMsg(${m.id})" title="Excluir">🗑️</button>
+            </div>
+        </div>`;
+    }).join('');
+}
+function changeDay(delta) {
+    if (!currentCycle) return;
+    currentDay = Math.max(1, Math.min(currentCycle.total_days, currentDay + delta));
+    renderDay();
+}
+async function duplicateDay() {
+    const to = prompt(`Duplicar todas as mensagens do dia ${currentDay} para qual dia?`);
+    if (!to) return;
+    const r = await api(`/api/cycles/${currentCycle.id}/duplicate-day`, { method: 'POST', body: JSON.stringify({ from_day: currentDay, to_day: parseInt(to) }) });
+    if (r.success) { toast(`✅ ${r.duplicated} mensagens duplicadas`, 'success'); }
+    else { toast('Erro: ' + (r.error||''), 'error'); }
+}
+
+// ============================================================
+// MENSAGEM MODAL
+// ============================================================
+let currentMsgType = 'text';
+function selectType(type) {
+    currentMsgType = type;
+    document.querySelectorAll('#msgModal .type-btn').forEach(b => b.classList.toggle('active', b.dataset.type === type));
+    document.getElementById('fieldMedia').style.display = ['photo','video','voice','audio'].includes(type) ? 'block' : 'none';
+    document.getElementById('fieldText').style.display = type !== 'poll' ? 'block' : 'none';
+    document.getElementById('fieldPoll').style.display = type === 'poll' ? 'block' : 'none';
+}
+async function openMessageModal() {
+    if (!currentCycle) return;
+    document.getElementById('msgId').value = '';
+    document.getElementById('msgTime').value = '08:00';
+    document.getElementById('msgText').value = '';
+    document.getElementById('msgMediaUrl').value = '';
+    document.getElementById('msgVariations').value = '';
+    document.getElementById('msgPollQ').value = '';
+    document.getElementById('msgPollOpts').value = '';
+    selectType('text');
+    // Popular dropdown de bots
+    const bots = await api('/api/bots');
+    document.getElementById('msgBot').innerHTML = '<option value="">— Sem bot específico —</option>' + (bots||[]).map(b => `<option value="${b.id}">${escHtml(b.name)}</option>`).join('');
+    document.getElementById('msgModal').classList.remove('hidden');
+}
+async function editMsg(id) {
+    // Busca msg
+    const messages = await api(`/api/cycles/${currentCycle.id}/messages?day=${currentDay}`);
+    const m = (messages||[]).find(x => x.id === id);
+    if (!m) return;
+    await openMessageModal();
+    document.getElementById('msgId').value = m.id;
+    document.getElementById('msgTime').value = m.time_hhmm;
+    document.getElementById('msgText').value = m.text || '';
+    document.getElementById('msgMediaUrl').value = m.media_url || '';
+    document.getElementById('msgBot').value = m.bot_id || '';
+    selectType(m.type || 'text');
+    if (m.variations) {
+        try { document.getElementById('msgVariations').value = JSON.parse(m.variations).join('\n'); } catch(e) {}
+    }
+    if (m.poll_question) document.getElementById('msgPollQ').value = m.poll_question;
+    if (m.poll_options) {
+        try { document.getElementById('msgPollOpts').value = JSON.parse(m.poll_options).join('\n'); } catch(e) {}
+    }
+}
+async function saveMessage() {
+    const id = document.getElementById('msgId').value;
+    const variations = document.getElementById('msgVariations').value.trim().split('\n').filter(Boolean);
+    const data = {
+        day_num: currentDay,
+        time_hhmm: document.getElementById('msgTime').value,
+        bot_id: parseInt(document.getElementById('msgBot').value) || null,
+        type: currentMsgType,
+        text: document.getElementById('msgText').value,
+        media_url: document.getElementById('msgMediaUrl').value || null,
+        variations: variations.length ? variations : null,
+        poll_question: currentMsgType === 'poll' ? document.getElementById('msgPollQ').value : null,
+        poll_options: currentMsgType === 'poll' ? document.getElementById('msgPollOpts').value.trim().split('\n').filter(Boolean) : null
+    };
+    const r = id
+        ? await api('/api/messages/' + id, { method: 'PUT', body: JSON.stringify(data) })
+        : await api(`/api/cycles/${currentCycle.id}/messages`, { method: 'POST', body: JSON.stringify(data) });
+    if (r && r.id) {
+        toast('✅ Mensagem salva!', 'success');
+        closeModal('msgModal');
+        renderDay();
+    } else {
+        toast('Erro: ' + (r?.error||''), 'error');
+    }
+}
+async function deleteMsg(id) {
+    if (!confirmar('Excluir esta mensagem?')) return;
+    await api('/api/messages/' + id, { method: 'DELETE' });
+    toast('Removida', 'success');
+    renderDay();
+}
+async function testSendMsg(id) {
+    if (!confirmar('Enviar essa mensagem AGORA pro destino?')) return;
+    const r = await api(`/api/messages/${id}/test-send`, { method: 'POST' });
+    if (r?.success) toast('✅ Enviada!', 'success');
+    else toast('Erro: ' + (r?.error||''), 'error');
+}
+
+// ============================================================
+// CYCLE MODAL
+// ============================================================
+async function openCycleModal() {
+    document.getElementById('cycleId').value = '';
+    document.getElementById('cycleName').value = '';
+    document.getElementById('cycleTotalDays').value = 15;
+    document.getElementById('cycleShuffle').value = 5;
+    const chats = await api('/api/chats');
+    document.getElementById('cycleChat').innerHTML = (chats||[]).map(c => `<option value="${c.id}">${escHtml(c.name)}</option>`).join('');
+    document.getElementById('cycleModal').classList.remove('hidden');
+}
+async function saveCycle() {
+    const data = {
+        name: document.getElementById('cycleName').value,
+        total_days: parseInt(document.getElementById('cycleTotalDays').value) || 15,
+        shuffle_minutes: parseInt(document.getElementById('cycleShuffle').value) || 5,
+        chat_id: parseInt(document.getElementById('cycleChat').value),
+        type: document.getElementById('cycleType').value,
+        cycle_start: new Date().toISOString()
+    };
+    if (!data.name || !data.chat_id) { toast('Preencha nome e destino', 'error'); return; }
+    const r = await api('/api/cycles', { method: 'POST', body: JSON.stringify(data) });
+    if (r?.id) { toast('✅ Ciclo criado!', 'success'); closeModal('cycleModal'); loadCycles(); }
+    else toast('Erro: ' + (r?.error||''), 'error');
+}
+async function deleteCycle(id) {
+    if (!confirm('Excluir este ciclo e todas as suas mensagens? Essa ação não pode ser desfeita.')) return;
+    const r = await api(`/api/cycles/${id}`, { method: 'DELETE' });
+    if (r?.success) { toast('Ciclo excluído', 'success'); loadCycles(); }
+    else toast('Erro ao excluir: ' + (r?.error||''), 'error');
+}
+
+// ============================================================
+// BOTS
+// ============================================================
+async function loadBots() {
+    const bots = await api('/api/bots');
+    if (!bots) return;
+    const el = document.getElementById('botsList');
+    if (!bots.length) {
+        el.innerHTML = '<div class="empty"><div class="empty-i">🤖</div><div class="empty-t">Nenhum bot cadastrado</div><div>Crie um bot no @BotFather, copia o token e adiciona aqui</div></div>';
+        return;
+    }
+    el.innerHTML = `<table class="tbl"><thead><tr><th>Nome</th><th>@username</th><th>Idade · Cidade</th><th>Tipo</th><th>Saúde</th><th></th></tr></thead><tbody>` +
+        bots.map(b => `<tr>
+            <td><b>${escHtml(b.name)}</b></td>
+            <td style="color:var(--text3)">@${escHtml(b.telegram_username||'—')}</td>
+            <td style="color:var(--text2)">${b.idade?b.idade+' · ':''}${escHtml(b.cidade||'—')}</td>
+            <td>${b.is_main_bot?'<span class="pill active">PRINCIPAL</span>':''}${b.is_outreach?'<span class="pill active">OUTREACH</span>':''}${!b.is_main_bot&&!b.is_outreach?'<span style="color:var(--text3);font-size:11px">comum</span>':''}</td>
+            <td>${b.health_status==='up'?'🟢 OK':b.health_status==='down'?'🔴 OFF':'⚪'}</td>
+            <td style="text-align:right">
+                <button class="btn-icon" onclick="checkBot(${b.id})" title="Health">🩺</button>
+                <button class="btn-icon" onclick="setupBotWebhook(${b.id})" title="Webhook">🔗</button>
+                <button class="btn-icon" onclick="openReplaceTokenModal(${b.id})" title="Trocar Token">🔄</button>
+                <button class="btn-icon" onclick="editBot(${b.id})" title="Editar">✏️</button>
+                <button class="btn-icon" onclick="deleteBot(${b.id})" title="Excluir">🗑️</button>
+            </td>
+        </tr>`).join('') + '</tbody></table>';
+}
+function openBotModal() {
+    document.getElementById('botId').value = '';
+    ['botToken','botName','botIdade','botCidade','botProfissao','botVibe','botBio'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('botMain').checked = false;
+    document.getElementById('botOutreach').checked = false;
+    document.getElementById('botModalTitle').textContent = 'Novo Bot';
+    document.getElementById('botModal').classList.remove('hidden');
+}
+async function editBot(id) {
+    const b = await api('/api/bots/' + id);
+    if (!b) return;
+    document.getElementById('botId').value = b.id;
+    document.getElementById('botToken').value = b.token;
+    document.getElementById('botName').value = b.name;
+    document.getElementById('botIdade').value = b.idade || '';
+    document.getElementById('botCidade').value = b.cidade || '';
+    document.getElementById('botProfissao').value = b.profissao || '';
+    document.getElementById('botVibe').value = b.vibe || '';
+    document.getElementById('botBio').value = b.bio || '';
+    document.getElementById('botMain').checked = !!b.is_main_bot;
+    document.getElementById('botOutreach').checked = !!b.is_outreach;
+    document.getElementById('botModalTitle').textContent = 'Editar Bot';
+    document.getElementById('botModal').classList.remove('hidden');
+}
+async function saveBot() {
+    const id = document.getElementById('botId').value;
+    const data = {
+        token: document.getElementById('botToken').value.trim(),
+        name: document.getElementById('botName').value.trim(),
+        idade: parseInt(document.getElementById('botIdade').value) || null,
+        cidade: document.getElementById('botCidade').value.trim() || null,
+        profissao: document.getElementById('botProfissao').value.trim() || null,
+        vibe: document.getElementById('botVibe').value.trim() || null,
+        bio: document.getElementById('botBio').value.trim() || null,
+        is_main_bot: document.getElementById('botMain').checked,
+        is_outreach: document.getElementById('botOutreach').checked
+    };
+    if (!data.token) { toast('Token obrigatório', 'error'); return; }
+    const r = id
+        ? await api('/api/bots/' + id, { method: 'PUT', body: JSON.stringify(data) })
+        : await api('/api/bots', { method: 'POST', body: JSON.stringify(data) });
+    if (r?.id) { toast('✅ Bot salvo!', 'success'); closeModal('botModal'); loadBots(); }
+    else toast('Erro: ' + (r?.error||''), 'error');
+}
+async function checkBot(id) {
+    const r = await api(`/api/bots/${id}/healthcheck`, { method: 'POST' });
+    if (r?.success) toast(`🟢 OK: @${r.username}`, 'success');
+    else toast(`🔴 ${r?.error||'falha'}`, 'error');
+    loadBots();
+}
+async function setupBotWebhook(id) {
+    const r = await api(`/api/bots/${id}/setup-webhook`, { method: 'POST' });
+    if (r?.success) toast('✅ Webhook configurado', 'success');
+    else toast('Erro: ' + (r?.error||''), 'error');
+}
+async function deleteBot(id) {
+    if (!confirmar('Excluir este bot? Ação não pode ser desfeita.')) return;
+    await api('/api/bots/' + id, { method: 'DELETE' });
+    toast('Removido', 'success'); loadBots();
+}
+
+// ============================================================
+// CHATS
+// ============================================================
+let _chatsCache = [];
+async function loadChats() {
+    const chats = await api('/api/chats');
+    if (!chats) return;
+    _chatsCache = chats;
+    const el = document.getElementById('chatsList');
+    if (!chats.length) { el.innerHTML = '<div class="empty"><div class="empty-i">💬</div><div class="empty-t">Nenhum grupo/canal cadastrado</div></div>'; return; }
+    el.innerHTML = `<table class="tbl"><thead><tr><th>Nome</th><th>Chat ID</th><th>Tipo</th><th>Membros</th><th></th></tr></thead><tbody>` +
+        chats.map(c => `<tr>
+            <td><b>${escHtml(c.name)}</b></td>
+            <td style="font-family:monospace;font-size:12px;color:var(--text3)">${escHtml(c.chat_id)}</td>
+            <td>${c.type==='channel'?'📢 Canal':'👥 Grupo'}</td>
+            <td>${c.member_count||0}</td>
+            <td style="text-align:right">
+                <button class="btn btn-ghost btn-sm" onclick="openWelcomeModal(${c.id})">🎉 Boas-vindas</button>
+                <button class="btn btn-ghost btn-sm" onclick="openModModal(${c.id})">🛡️ Moderação</button>
+                <button class="btn-icon" onclick="editChat(${c.id})">✏️</button>
+                <button class="btn-icon" onclick="deleteChat(${c.id})">🗑️</button>
+            </td>
+        </tr>`).join('') + '</tbody></table>';
+}
+function openChatModal() {
+    document.getElementById('chatIdField').value = '';
+    ['chatName','chatTelegramId','chatInvite','chatDesc'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('chatModal').classList.remove('hidden');
+}
+async function editChat(id) {
+    const r = await fetch('/api/chats').then(r=>r.json());
+    const c = r.find(x => x.id === id); if (!c) return;
+    document.getElementById('chatIdField').value = c.id;
+    document.getElementById('chatName').value = c.name;
+    document.getElementById('chatTelegramId').value = c.chat_id;
+    document.getElementById('chatType').value = c.type;
+    document.getElementById('chatInvite').value = c.invite_link || '';
+    document.getElementById('chatDesc').value = c.description || '';
+    document.getElementById('chatModal').classList.remove('hidden');
+}
+async function saveChat() {
+    const id = document.getElementById('chatIdField').value;
+    const data = {
+        name: document.getElementById('chatName').value,
+        chat_id: document.getElementById('chatTelegramId').value,
+        type: document.getElementById('chatType').value,
+        invite_link: document.getElementById('chatInvite').value || null,
+        description: document.getElementById('chatDesc').value || null
+    };
+    if (!data.name || !data.chat_id) { toast('Nome e Chat ID obrigatórios', 'error'); return; }
+    const r = id
+        ? await api('/api/chats/' + id, { method: 'PUT', body: JSON.stringify(data) })
+        : await api('/api/chats', { method: 'POST', body: JSON.stringify(data) });
+    if (r?.id) { toast('✅ Salvo', 'success'); closeModal('chatModal'); loadChats(); }
+    else toast('Erro: ' + (r?.error||''), 'error');
+}
+async function deleteChat(id) {
+    if (!confirmar('Excluir este destino?')) return;
+    await api('/api/chats/' + id, { method: 'DELETE' });
+    loadChats();
+}
+
+// ============================================================
+// CHAINS
+// ============================================================
+async function loadChains() {
+    const chains = await api('/api/chains');
+    if (!chains) return;
+    const el = document.getElementById('chainsList');
+    if (!chains.length) { el.innerHTML = '<div class="empty"><div class="empty-i">🎭</div><div class="empty-t">Sem chains</div><div>Crie uma chain pra simular conversa entre bots no grupo vivo</div></div>'; return; }
+    el.innerHTML = chains.map(c => `<div class="card"><div class="card-h"><div><div class="card-t">${escHtml(c.name)}</div><div style="font-size:11px;color:var(--text3)">${escHtml(c.chat_name||'sem destino')} · ${c.total_messages||0} mensagens</div></div><div style="display:flex;gap:6px"><button class="btn btn-ghost btn-sm" onclick="exportItem('chain',${c.id})">⬇ Exportar</button><button class="btn btn-ghost btn-sm" onclick="editChain(${c.id})">Editar</button></div></div>${c.description?`<div style="font-size:13px;color:var(--text2);margin-top:8px">${escHtml(c.description)}</div>`:''}</div>`).join('');
+}
+async function openChainModal() {
+    document.getElementById('chainId').value = '';
+    document.getElementById('chainName').value = '';
+    document.getElementById('chainDesc').value = '';
+    const chats = await api('/api/chats');
+    document.getElementById('chainChat').innerHTML = (chats||[]).map(c => `<option value="${c.id}">${escHtml(c.name)}</option>`).join('');
+    document.getElementById('chainModal').classList.remove('hidden');
+}
+function editChain(id) { /* TODO: editor */ openChainModal(); }
+async function saveChain() {
+    const data = {
+        name: document.getElementById('chainName').value,
+        chat_id: parseInt(document.getElementById('chainChat').value),
+        description: document.getElementById('chainDesc').value || null
+    };
+    if (!data.name) { toast('Nome obrigatório', 'error'); return; }
+    const r = await api('/api/chains', { method: 'POST', body: JSON.stringify(data) });
+    if (r?.id) { toast('✅ Chain criada', 'success'); closeModal('chainModal'); loadChains(); }
+}
+
+// ============================================================
+// FUNNELS
+// ============================================================
+async function loadFunnels() {
+    const funnels = await api('/api/funnels');
+    if (!funnels) return;
+    const el = document.getElementById('funnelsList');
+    if (!funnels.length) { el.innerHTML = '<div class="empty"><div class="empty-i">🤝</div><div class="empty-t">Sem funis</div><div>Crie um funil pra responder /start no bot Marina</div></div>'; return; }
+    el.innerHTML = funnels.map(f => `<div class="card"><div class="card-h"><div><div class="card-t">${escHtml(f.name)}</div><div style="font-size:11px;color:var(--text3)">Bot: ${escHtml(f.bot_name||'—')} · Trigger: ${escHtml(f.trigger_type)}</div></div><div style="display:flex;gap:6px"><button class="btn btn-ghost btn-sm" onclick="exportItem('funnel',${f.id})">⬇ Exportar</button><button class="btn btn-ghost btn-sm" onclick="openFunnelEditor(${f.id})">Editar passos</button></div></div></div>`).join('');
+}
+async function openFunnelModal() {
+    document.getElementById('funnelId').value = '';
+    document.getElementById('funnelName').value = '';
+    const bots = await api('/api/bots');
+    document.getElementById('funnelBot').innerHTML = (bots||[]).map(b => `<option value="${b.id}">${escHtml(b.name)}</option>`).join('');
+    document.getElementById('funnelModal').classList.remove('hidden');
+}
+async function saveFunnel() {
+    const data = {
+        name: document.getElementById('funnelName').value,
+        bot_id: parseInt(document.getElementById('funnelBot').value),
+        trigger_type: document.getElementById('funnelTrigger').value
+    };
+    if (!data.name || !data.bot_id) { toast('Preencha tudo', 'error'); return; }
+    const r = await api('/api/funnels', { method: 'POST', body: JSON.stringify(data) });
+    if (r?.id) { toast('✅ Funil criado', 'success'); closeModal('funnelModal'); loadFunnels(); }
+}
+let currentFunnel = null;
+async function openFunnelEditor(id) {
+    currentFunnel = await api('/api/funnels/' + id);
+    if (!currentFunnel) return;
+    document.getElementById('funnelEditorTitle').textContent = currentFunnel.name;
+    document.getElementById('funnelEditorSub').textContent = `${(currentFunnel.steps||[]).length} passos`;
+    show('funnel-editor', null);
+    renderFunnelSteps();
+}
+function renderFunnelSteps() {
+    const list = document.getElementById('funnelStepsList');
+    const steps = currentFunnel.steps || [];
+    if (!steps.length) { list.innerHTML = '<div class="empty"><div class="empty-i">📭</div><div class="empty-t">Sem passos</div></div>'; return; }
+    list.innerHTML = steps.map((s, i) => `<div class="msg-card" draggable="true"
+        ondragstart="dragStart(event, ${s.id})"
+        ondragover="dragOver(event)"
+        ondragleave="dragLeave(event)"
+        ondrop="dropStep(event, ${s.id})"
+        ondragend="dragEnd(event)"
+        data-step-id="${s.id}"
+        style="cursor: grab">
+        <span class="msg-time" title="Arraste pra reordenar">⋮⋮ #${i+1}</span>
+        <div class="msg-icon">${TYPE_ICONS[s.type]||'💬'}</div>
+        <div class="msg-content">
+            <div class="msg-text">${escHtml(s.text || `[${s.type}]`)}</div>
+            <div class="msg-meta">${s.delay_seconds?`<span>⏰ ${s.delay_seconds}s delay</span>`:''}${s.typing_seconds?`<span>⌨️ ${s.typing_seconds}s typing</span>`:''}${s.media_url?'<span>📎 com mídia</span>':''}${s.buttons?'<span>🔘 com botões</span>':''}</div>
+        </div>
+        <div class="msg-actions">
+            <button class="btn-icon" onclick="moveStep(${s.id}, -1)" ${i===0?'disabled style="opacity:0.3"':''} title="Mover pra cima">⬆️</button>
+            <button class="btn-icon" onclick="moveStep(${s.id}, 1)" ${i===steps.length-1?'disabled style="opacity:0.3"':''} title="Mover pra baixo">⬇️</button>
+            <button class="btn-icon" onclick="editFunnelStep(${s.id})" title="Editar">✏️</button>
+            <button class="btn-icon" onclick="deleteFunnelStep(${s.id})" title="Excluir">🗑️</button>
+        </div>
+    </div>`).join('');
+}
+
+// ============ DRAG & DROP DOS PASSOS ============
+let _draggedStepId = null;
+function dragStart(e, id) {
+    _draggedStepId = id;
+    e.target.style.opacity = '0.4';
+    e.dataTransfer.effectAllowed = 'move';
+}
+function dragOver(e) {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'move';
+    if (e.currentTarget.dataset.stepId != _draggedStepId) {
+        e.currentTarget.style.borderColor = 'var(--gold)';
+        e.currentTarget.style.background = 'rgba(212,163,106,0.08)';
+    }
+}
+function dragLeave(e) {
+    e.currentTarget.style.borderColor = '';
+    e.currentTarget.style.background = '';
+}
+function dragEnd(e) {
+    e.target.style.opacity = '';
+    document.querySelectorAll('.msg-card').forEach(c => {
+        c.style.borderColor = ''; c.style.background = '';
+    });
+}
+async function dropStep(e, targetId) {
+    e.preventDefault();
+    e.currentTarget.style.borderColor = ''; e.currentTarget.style.background = '';
+    if (!_draggedStepId || _draggedStepId === targetId) return;
+    const steps = [...(currentFunnel.steps || [])];
+    const draggedIdx = steps.findIndex(s => s.id === _draggedStepId);
+    const targetIdx = steps.findIndex(s => s.id === targetId);
+    if (draggedIdx < 0 || targetIdx < 0) return;
+    const [moved] = steps.splice(draggedIdx, 1);
+    steps.splice(targetIdx, 0, moved);
+    // Atualiza order_idx de todos no servidor
+    for (let i = 0; i < steps.length; i++) {
+        if (steps[i].order_idx !== i) {
+            await api('/api/steps/' + steps[i].id, { method: 'PUT', body: JSON.stringify({ order_idx: i }) });
+        }
+    }
+    currentFunnel = await api('/api/funnels/' + currentFunnel.id);
+    renderFunnelSteps();
+    toast('✅ Reordenado', 'success');
+    _draggedStepId = null;
+}
+async function moveStep(id, delta) {
+    const steps = currentFunnel.steps || [];
+    const idx = steps.findIndex(s => s.id === id);
+    if (idx < 0) return;
+    const newIdx = idx + delta;
+    if (newIdx < 0 || newIdx >= steps.length) return;
+    // Swap order_idx entre os 2 vizinhos
+    const a = steps[idx], b = steps[newIdx];
+    await api('/api/steps/' + a.id, { method: 'PUT', body: JSON.stringify({ order_idx: b.order_idx }) });
+    await api('/api/steps/' + b.id, { method: 'PUT', body: JSON.stringify({ order_idx: a.order_idx }) });
+    currentFunnel = await api('/api/funnels/' + currentFunnel.id);
+    renderFunnelSteps();
+}
+
+function openFunnelStepModal() {
+    document.getElementById('stepId').value = '';
+    ['stepText','stepMediaUrl','stepButtons'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('stepDelay').value = 0;
+    document.getElementById('stepTyping').value = 0;
+    document.getElementById('stepType').value = 'text';
+    document.getElementById('funnelStepModal').classList.remove('hidden');
+}
+async function editFunnelStep(id) {
+    const step = (currentFunnel.steps || []).find(s => s.id === id);
+    if (!step) return;
+    document.getElementById('stepId').value = step.id;
+    document.getElementById('stepType').value = step.type || 'text';
+    document.getElementById('stepText').value = step.text || '';
+    document.getElementById('stepMediaUrl').value = step.media_url || '';
+    document.getElementById('stepDelay').value = step.delay_seconds || 0;
+    document.getElementById('stepTyping').value = step.typing_seconds || 0;
+    let btns = '';
+    if (step.buttons) {
+        try {
+            const parsed = typeof step.buttons === 'string' ? JSON.parse(step.buttons) : step.buttons;
+            btns = JSON.stringify(parsed, null, 2);
+        } catch(e) { btns = step.buttons || ''; }
+    }
+    document.getElementById('stepButtons').value = btns;
+    document.getElementById('funnelStepModal').classList.remove('hidden');
+}
+async function saveFunnelStep() {
+    if (!currentFunnel) return;
+    let buttons = null;
+    try {
+        const txt = document.getElementById('stepButtons').value.trim();
+        if (txt) buttons = JSON.parse(txt);
+    } catch(e) { toast('JSON dos botões inválido', 'error'); return; }
+    const stepId = document.getElementById('stepId').value;
+    const data = {
+        type: document.getElementById('stepType').value,
+        text: document.getElementById('stepText').value || null,
+        media_url: document.getElementById('stepMediaUrl').value || null,
+        delay_seconds: parseInt(document.getElementById('stepDelay').value) || 0,
+        typing_seconds: parseInt(document.getElementById('stepTyping').value) || 0,
+        buttons
+    };
+    let r;
+    if (stepId) {
+        // EDITANDO passo existente
+        r = await api('/api/steps/' + stepId, { method: 'PUT', body: JSON.stringify(data) });
+    } else {
+        // CRIANDO novo passo no fim
+        data.order_idx = (currentFunnel.steps || []).length;
+        r = await api(`/api/funnels/${currentFunnel.id}/steps`, { method: 'POST', body: JSON.stringify(data) });
+    }
+    if (r?.id) {
+        toast(stepId ? '✅ Passo atualizado' : '✅ Passo adicionado', 'success');
+        closeModal('funnelStepModal');
+        currentFunnel = await api('/api/funnels/' + currentFunnel.id);
+        renderFunnelSteps();
+    } else {
+        toast('Erro: ' + (r?.error || 'falha ao salvar'), 'error');
+    }
+}
+async function deleteFunnelStep(id) {
+    if (!confirmar('Excluir este passo?')) return;
+    await api('/api/steps/' + id, { method: 'DELETE' });
+    currentFunnel = await api('/api/funnels/' + currentFunnel.id);
+    renderFunnelSteps();
+}
+
+// ============================================================
+// MEDIA LIBRARY
+// ============================================================
+async function loadMedia() {
+    const list = await api('/api/media');
+    if (!list) return;
+    const el = document.getElementById('mediaList');
+    if (!list.length) { el.innerHTML = '<div class="empty"><div class="empty-i">🎨</div><div class="empty-t">Biblioteca vazia</div><div>Faça upload da primeira mídia</div></div>'; return; }
+    window._mediaCache = list; // guarda pra editar nome
+    el.innerHTML = `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px">` +
+        list.map(m => {
+            const safeUrl = String(m.url || '').replace(/'/g, "\\'");
+            return `<div class="card" style="margin:0;padding:12px">
+            ${m.type === 'photo' ? `<img src="${escHtml(m.url)}" style="width:100%;height:140px;object-fit:cover;border-radius:8px;margin-bottom:8px">` :
+              m.type === 'video' ? `<div style="background:var(--bg3);height:140px;display:flex;align-items:center;justify-content:center;border-radius:8px;margin-bottom:8px;font-size:32px">🎬</div>` :
+              m.type === 'voice' ? `<div style="background:var(--bg3);height:140px;display:flex;align-items:center;justify-content:center;border-radius:8px;margin-bottom:8px;font-size:32px">🎵</div>` :
+              `<div style="background:var(--bg3);height:140px;display:flex;align-items:center;justify-content:center;border-radius:8px;margin-bottom:8px;font-size:32px">🔊</div>`}
+            <div style="font-size:12px;color:var(--text);font-weight:600;margin-bottom:4px;word-break:break-word" title="${escHtml(m.name||'')}">${escHtml(m.name||'sem nome')}</div>
+            <div style="font-size:10px;color:var(--text3);margin-bottom:8px">${m.type} · ID ${m.id}</div>
+            <div style="display:flex;gap:4px;flex-wrap:wrap">
+                <button class="btn-icon" onclick="copyMediaUrl('${safeUrl}')" style="padding:5px 8px;flex:1;font-size:11px" title="Copiar URL">📋 URL</button>
+                <button class="btn-icon" onclick="renameMedia(${m.id})" style="padding:5px 8px;font-size:11px" title="Editar nome">✏️</button>
+                ${(m.type === 'audio' || (m.type === 'voice' && m.local_path && /(mp3|wav|m4a)$/i.test(m.local_path))) ? `<button class="btn-icon" onclick="reconvertVoice(${m.id})" style="padding:5px 8px;font-size:11px;color:var(--gold)" title="Converter pra Voice gravado">🔁</button>` : ''}
+                <button class="btn-icon" onclick="deleteMedia(${m.id})" style="padding:5px 8px;font-size:11px" title="Excluir">🗑️</button>
+            </div>
+        </div>`;
+        }).join('') + '</div>';
+}
+async function copyMediaUrl(url) {
+    try {
+        await navigator.clipboard.writeText(url);
+        toast('✅ URL copiada!', 'success');
+    } catch(e) {
+        // Fallback pra navegadores que não suportam clipboard API
+        const ta = document.createElement('textarea');
+        ta.value = url; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); toast('✅ URL copiada!', 'success'); }
+        catch(_) { toast('Copia manual: ' + url, 'error'); }
+        document.body.removeChild(ta);
+    }
+}
+async function renameMedia(id) {
+    const m = (window._mediaCache || []).find(x => x.id === id);
+    const currentName = m ? m.name : '';
+    const newName = prompt('Novo nome da mídia:', currentName);
+    if (newName === null || newName === '' || newName === currentName) return;
+    const r = await api('/api/media/' + id, { method: 'PUT', body: JSON.stringify({ name: newName }) });
+    if (r?.id) { toast('✅ Nome atualizado!', 'success'); loadMedia(); }
+    else toast('Erro: ' + (r?.error||''), 'error');
+}
+async function reconvertVoice(id) {
+    if (!confirmar('Converter este áudio pra Voice Note (gravado, onda azul no Telegram)?\n\nVai criar uma cópia em formato OGG/Opus correto. O original fica preservado.')) return;
+    toast('🔄 Convertendo... aguarda uns segundos', '');
+    const r = await api(`/api/media/${id}/reconvert-voice`, { method: 'POST' });
+    if (r?.id) {
+        toast('✅ Voice Note criado! Procura na lista.', 'success');
+        loadMedia();
+    } else {
+        toast('Erro: ' + (r?.error || 'falha na conversão'), 'error');
+    }
+}
+function openMediaUpload() { document.getElementById('mediaUploadInput').click(); }
+async function uploadMedia(input) {
+    if (!input.files[0]) return;
+    const fd = new FormData();
+    fd.append('file', input.files[0]);
+    fd.append('name', input.files[0].name);
+    const r = await fetch('/api/media/upload', { method: 'POST', body: fd, credentials: 'same-origin' });
+    const data = await r.json();
+    if (data?.id) { toast('✅ Upload OK', 'success'); loadMedia(); }
+    else toast('Erro: ' + (data?.error||''), 'error');
+    input.value = '';
+}
+async function deleteMedia(id) {
+    if (!confirmar('Excluir esta mídia?')) return;
+    await api('/api/media/' + id, { method: 'DELETE' });
+    loadMedia();
+}
+function pickMedia() { /* TODO: mostrar modal de seleção */ alert('Cole o URL direto por enquanto'); }
+
+// ============================================================
+// LOGS
+// ============================================================
+async function loadLogs() {
+    const logs = await api('/api/system-logs?limit=100');
+    if (!logs) return;
+    const el = document.getElementById('logsList');
+    if (!logs.length) { el.innerHTML = '<div class="empty"><div class="empty-i">📜</div><div class="empty-t">Sem logs ainda</div></div>'; return; }
+    el.innerHTML = `<div class="card"><table class="tbl"><thead><tr><th>Hora</th><th>Tipo</th><th>Mensagem</th></tr></thead><tbody>` +
+        logs.map(l => `<tr><td style="color:var(--text3);font-family:monospace;font-size:11px">${new Date(l.created_at).toLocaleTimeString('pt-BR')}</td><td><span class="pill ${l.type.includes('ERR')?'error':'active'}">${escHtml(l.type)}</span></td><td>${escHtml(l.message)}</td></tr>`).join('') + '</tbody></table></div>';
+}
+
+// ============================================================
+// CONFIG
+// ============================================================
+async function loadConfig() {
+    const w = await api('/api/webhook-info');
+    if (!w) return;
+    document.getElementById('cfgKirvanoUrl').value = w.kirvano_url || '';
+    document.getElementById('cfgTelegramToken').value = w.telegram_token || '';
+    document.getElementById('cfgAppUrl').value = w.app_url || '(não configurado)';
+    const me = await api('/api/auth/me');
+    if (me) document.getElementById('userInfo').textContent = me.username || me.email || '';
+}
+async function changePassword() {
+    const r = await api('/api/auth/change-password', { method: 'POST', body: JSON.stringify({
+        currentPassword: document.getElementById('cfgCurrentPwd').value,
+        newPassword: document.getElementById('cfgNewPwd').value
+    })});
+    if (r?.success) { toast('✅ Senha trocada', 'success'); document.getElementById('cfgCurrentPwd').value=''; document.getElementById('cfgNewPwd').value=''; }
+    else toast('Erro: ' + (r?.error||''), 'error');
+}
+
+// ============================================================
+// MODAL HELPERS
+// ============================================================
+function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+// ============================================================
+// INIT
+// ============================================================
+loadDashboard();
+loadConfig();
+setInterval(() => {
+    const cur = document.querySelector('.nav-item.active');
+    if (cur && cur.textContent.includes('Dashboard')) loadDashboard();
+}, 30000);
+
+// ============================================================
+// MODERAÇÃO
+// ============================================================
+async function openModModal(chatId) {
+    const c = _chatsCache.find(x => x.id === chatId);
+    if (!c) return;
+    document.getElementById('modChatId').value = chatId;
+    const bots = await api('/api/bots');
+    const sel = document.getElementById('modBotId');
+    sel.innerHTML = '<option value="">Sem moderador</option>' +
+        (bots || []).map(b => `<option value="${b.id}" ${b.id == c.moderator_bot_id ? 'selected' : ''}>@${escHtml(b.telegram_username||b.name)} — ${escHtml(b.name)}</option>`).join('');
+    document.getElementById('modMaxWarnings').value = c.max_warnings || 2;
+    let soft = [];
+    try { soft = JSON.parse(c.blacklist_soft || '[]'); } catch(e) {}
+    document.getElementById('modSoftList').value = soft.join('\n');
+    let hard = [];
+    try { hard = JSON.parse(c.blacklist_hard || c.blacklist_words || '[]'); } catch(e) {}
+    document.getElementById('modHardList').value = hard.join('\n');
+    document.getElementById('modWarningMsg').value = c.warning_message || '';
+    document.getElementById('modModal').classList.remove('hidden');
+}
+function closeModModal() { document.getElementById('modModal').classList.add('hidden'); }
+async function saveMod() {
+    const chatId = document.getElementById('modChatId').value;
+    const botId = document.getElementById('modBotId').value;
+    const maxWarnings = parseInt(document.getElementById('modMaxWarnings').value) || 2;
+    const softLines = document.getElementById('modSoftList').value.trim().split('\n').filter(l => l.trim());
+    const hardLines = document.getElementById('modHardList').value.trim().split('\n').filter(l => l.trim());
+    const warningMsg = document.getElementById('modWarningMsg').value.trim();
+    const r = await api(`/api/chats/${chatId}`, { method: 'PUT', body: JSON.stringify({
+        moderator_bot_id: botId ? parseInt(botId) : null,
+        max_warnings: maxWarnings,
+        blacklist_soft: softLines.length ? JSON.stringify(softLines) : null,
+        blacklist_hard: hardLines.length ? JSON.stringify(hardLines) : null,
+        warning_message: warningMsg || null
+    })});
+    if (r?.id) { closeModModal(); loadChats(); toast('✅ Moderação salva!', 'success'); }
+    else toast('Erro: ' + (r?.error || 'Falha ao salvar'), 'error');
+}
+
+// ============================================================
+// TROCAR TOKEN
+// ============================================================
+function openReplaceTokenModal(botId) {
+    document.getElementById('replaceTokenBotId').value = botId;
+    document.getElementById('replaceTokenValue').value = '';
+    document.getElementById('replaceTokenModal').classList.remove('hidden');
+}
+function closeReplaceTokenModal() { document.getElementById('replaceTokenModal').classList.add('hidden'); }
+async function doReplaceToken() {
+    const botId = document.getElementById('replaceTokenBotId').value;
+    const token = document.getElementById('replaceTokenValue').value.trim();
+    if (!token) return alert('Cole o novo token');
+    const r = await api(`/api/bots/${botId}/replace-token`, { method: 'POST', body: JSON.stringify({ token }) });
+    if (r?.success) {
+        closeReplaceTokenModal();
+        loadBots();
+        alert(`✅ Token trocado com sucesso! Novo username: @${r.username}`);
+    }
+}
+
+// ============================================================
+// BROADCAST
+// ============================================================
+async function loadBroadcast() {
+    const [bots, chats, media] = await Promise.all([api('/api/bots'), api('/api/chats'), api('/api/media')]);
+    if (!bots || !chats) return;
+    const botOpts = bots.map(b => `<option value="${b.id}">@${escHtml(b.telegram_username||b.name)} — ${escHtml(b.name)}</option>`).join('');
+    document.getElementById('bcBotId').innerHTML = '<option value="">Selecione o bot...</option>' + botOpts;
+    document.getElementById('bcGroupBotId').innerHTML = '<option value="">Selecione o bot...</option>' + botOpts;
+    const chatOpts = chats.map(c => `<option value="${c.id}">${escHtml(c.name)}</option>`).join('');
+    document.getElementById('bcChatId').innerHTML = '<option value="">Selecione o grupo...</option>' + chatOpts;
+    if (media) {
+        const mediaOpts = media.map(m => `<option value="${m.url}">[${m.type}] ${escHtml(m.name)}</option>`).join('');
+        document.getElementById('bcMediaSelect').innerHTML = '<option value="">Selecione da biblioteca...</option>' + mediaOpts;
+        document.getElementById('bcMediaSelect').onchange = function() {
+            if (this.value) document.getElementById('bcMediaUrl').value = '';
+        };
+    }
+}
+function bcToggle() {
+    const dest = document.querySelector('input[name="bcDest"]:checked')?.value;
+    document.getElementById('bcPrivateFields').style.display = dest === 'private' ? '' : 'none';
+    document.getElementById('bcGroupFields').style.display = dest === 'group' ? '' : 'none';
+}
+function bcTypeToggle() {
+    const type = document.querySelector('input[name="bcType"]:checked')?.value;
+    const hasMedia = ['photo','video','audio','voice'].includes(type);
+    document.getElementById('bcMediaField').style.display = hasMedia ? '' : 'none';
+    const textLabel = document.getElementById('bcTextRequired');
+    textLabel.style.display = type === 'text' ? '' : 'none';
+    document.getElementById('bcText').placeholder = type === 'text'
+        ? 'Digite a mensagem... Use {nome} para personalizar'
+        : 'Legenda (opcional)...';
+}
+async function sendBroadcast() {
+    const type = document.querySelector('input[name="bcType"]:checked')?.value || 'text';
+    const text = document.getElementById('bcText').value.trim();
+    const mediaUrl = document.getElementById('bcMediaSelect')?.value || document.getElementById('bcMediaUrl')?.value?.trim() || '';
+    const buttonsRaw = document.getElementById('bcButtons').value.trim();
+    if (type === 'text' && !text) return alert('Digite uma mensagem');
+    if (type !== 'text' && !mediaUrl) return alert('Selecione uma mídia ou cole a URL');
+    let buttons = null;
+    if (buttonsRaw) {
+        try { buttons = JSON.parse(buttonsRaw); } catch(e) { return alert('JSON dos botões inválido'); }
+    }
+    const dest = document.querySelector('input[name="bcDest"]:checked')?.value;
+    const payload = { type, text, media_url: mediaUrl, buttons, send_private: dest === 'private', send_group: dest === 'group' };
+    if (dest === 'private') {
+        const bot_id = document.getElementById('bcBotId').value;
+        if (!bot_id) return alert('Selecione o bot');
+        if (!confirm('Enviar para TODOS os leads desse bot?')) return;
+        const r = await api('/api/broadcast', { method: 'POST', body: JSON.stringify({ ...payload, bot_id: parseInt(bot_id) }) });
+        if (r?.ok) alert(`✅ Broadcast iniciado! ${r.total} leads serão notificados.`);
+        else alert('Erro: ' + (r?.error || 'Falha ao enviar broadcast'));
+    } else {
+        const bot_id = document.getElementById('bcGroupBotId').value;
+        const chat_id = document.getElementById('bcChatId').value;
+        if (!bot_id || !chat_id) return alert('Selecione o bot e o grupo');
+        const r = await api('/api/broadcast', { method: 'POST', body: JSON.stringify({ ...payload, bot_id: parseInt(bot_id), chat_id: parseInt(chat_id) }) });
+        if (r?.ok) alert('✅ Mensagem enviada no grupo!');
+        else alert('Erro: ' + (r?.error || 'Falha ao enviar mensagem'));
+    }
+}
+
+// ============================================================
+// BOAS-VINDAS
+// ============================================================
+function openWelcomeModal(chatId) {
+    const c = _chatsCache.find(x => x.id === chatId);
+    if (!c) return;
+    document.getElementById('welcomeChatId').value = chatId;
+    document.getElementById('welcomeEnabled').checked = !!c.welcome_enabled;
+    document.getElementById('welcomeBotCount').value = c.welcome_bot_count || 4;
+    let msgs = [];
+    try { msgs = JSON.parse(c.welcome_messages || '[]'); } catch(e) {}
+    document.getElementById('welcomeMessages').value = msgs.join('\n');
+    document.getElementById('welcomeModal').classList.remove('hidden');
+}
+function closeWelcomeModal() {
+    document.getElementById('welcomeModal').classList.add('hidden');
+}
+async function saveWelcome() {
+    const chatId = document.getElementById('welcomeChatId').value;
+    const enabled = document.getElementById('welcomeEnabled').checked ? 1 : 0;
+    const botCount = parseInt(document.getElementById('welcomeBotCount').value) || 4;
+    const lines = document.getElementById('welcomeMessages').value.trim().split('\n').filter(l => l.trim());
+    const messagesJson = lines.length ? JSON.stringify(lines) : null;
+    const r = await api(`/api/chats/${chatId}`, { method: 'PUT', body: JSON.stringify({
+        welcome_enabled: enabled, welcome_bot_count: botCount, welcome_messages: messagesJson
+    })});
+    if (r?.id) { closeWelcomeModal(); loadChats(); toast('✅ Boas-vindas salvas!', 'success'); }
+    else toast('Erro: ' + (r?.error || 'Falha ao salvar'), 'error');
+}
+
+// ============================================================
+// IMPORT / EXPORT
+// ============================================================
+async function exportItem(type, id) {
+    const urls = { funnel: `/api/funnels/${id}/export`, chain: `/api/chains/${id}/export`, cycle: `/api/cycles/${id}/export` };
+    const r = await fetch(urls[type], { credentials: 'include' });
+    if (!r.ok) return alert('Erro ao exportar');
+    const blob = await r.blob();
+    const disposition = r.headers.get('Content-Disposition') || '';
+    const match = disposition.match(/filename="(.+?)"/);
+    const filename = match ? match[1] : `${type}-export.json`;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    a.click();
+}
+function importJson(type) {
+    document.getElementById(`import${type.charAt(0).toUpperCase()+type.slice(1)}Input`).click();
+}
+async function handleImport(type, input) {
+    const file = input.files[0];
+    if (!file) return;
+    try {
+        const text = await file.text();
+        const payload = JSON.parse(text);
+        const urls = { funnel: '/api/funnels/import', chain: '/api/chains/import', cycle: '/api/cycles/import' };
+        const r = await api(urls[type], { method: 'POST', body: JSON.stringify(payload) });
+        if (r?.success) {
+            alert(`✅ Importado com sucesso: "${r.name}"`);
+            if (type === 'funnel') loadFunnels();
+            if (type === 'chain') loadChains();
+            if (type === 'cycle') loadCycles();
+        } else {
+            alert('Erro ao importar: ' + (r?.error || 'Falha desconhecida'));
+        }
+    } catch(e) {
+        alert('Erro ao importar: arquivo inválido ou corrompido\n' + e.message);
+    }
+    input.value = '';
+}
+</script>
+
+</body>
+</html>

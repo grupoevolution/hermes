@@ -1,0 +1,24 @@
+{
+  "name": "hermes",
+  "version": "1.0.0",
+  "description": "Hermes — Sistema de gerenciamento Telegram (bots, ciclos, funis, grupo vivo)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "better-sqlite3": "^11.3.0",
+    "express-session": "^1.18.0",
+    "cookie-parser": "^1.4.7",
+    "bcryptjs": "^2.4.3",
+    "multer": "^1.4.5-lts.1",
+    "node-telegram-bot-api": "^0.66.0",
+    "axios": "^1.7.0",
+    "form-data": "^4.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

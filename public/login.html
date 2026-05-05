@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HERMES · Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: radial-gradient(ellipse at top, #1a1410, #0a0a0a 70%);
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  color: #f5f0e8;
+  padding: 20px;
+}
+.box {
+  width: 100%; max-width: 400px;
+  background: rgba(20,20,20,0.95);
+  border: 1px solid #262626;
+  border-radius: 16px;
+  padding: 40px 32px;
+}
+.brand {
+  text-align: center;
+  margin-bottom: 28px;
+}
+.logo {
+  width: 64px; height: 64px;
+  background: linear-gradient(135deg, #d4a36a, #8a6a44);
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 36px; font-weight: 800; color: #0a0a0a;
+  letter-spacing: -2px;
+  margin: 0 auto 14px;
+}
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px; font-weight: 700;
+  color: #d4a36a; letter-spacing: 2px;
+  margin-bottom: 4px;
+}
+.sub { font-size: 11px; color: #6a6760; letter-spacing: 1.5px; text-transform: uppercase; }
+.field { margin-bottom: 16px; }
+.field label {
+  display: block; font-size: 10px; font-weight: 700;
+  color: #6a6760; letter-spacing: 1.2px; text-transform: uppercase;
+  margin-bottom: 7px;
+}
+.field input {
+  width: 100%; padding: 12px 14px;
+  background: #0f0f0f; border: 1px solid #262626;
+  border-radius: 8px; color: #f5f0e8;
+  font-family: inherit; font-size: 14px;
+  outline: none;
+}
+.field input:focus { border-color: #d4a36a; }
+.btn {
+  width: 100%; padding: 14px;
+  background: #d4a36a; color: #0a0a0a;
+  border: none; border-radius: 8px;
+  font-family: inherit; font-size: 14px; font-weight: 700;
+  cursor: pointer; letter-spacing: 0.5px;
+  margin-top: 8px;
+}
+.btn:hover { background: #e0b07a; }
+.btn:disabled { opacity: 0.5; cursor: wait; }
+.error {
+  background: rgba(196,85,74,0.12);
+  border: 1px solid rgba(196,85,74,0.3);
+  color: #c4554a;
+  padding: 10px 14px; border-radius: 8px;
+  font-size: 13px;
+  margin-bottom: 14px;
+  display: none;
+}
+.error.show { display: block; }
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="brand">
+    <div class="logo">H</div>
+    <h1>HERMES</h1>
+    <div class="sub">Telegram Suite</div>
+  </div>
+
+  <div class="error" id="err"></div>
+  <form id="loginForm">
+    <div class="field">
+      <label>Usuário</label>
+      <input type="text" id="username" required autocomplete="username">
+    </div>
+    <div class="field">
+      <label>Senha</label>
+      <input type="password" id="password" required autocomplete="current-password">
+    </div>
+    <button type="submit" class="btn" id="btn">Entrar</button>
+  </form>
+</div>
+<script>
+document.getElementById('loginForm').onsubmit = async (e) => {
+  e.preventDefault();
+  const btn = document.getElementById('btn');
+  const err = document.getElementById('err');
+  err.classList.remove('show');
+  btn.disabled = true; btn.textContent = 'Entrando...';
+  try {
+    const r = await fetch('/api/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        username: document.getElementById('username').value,
+        password: document.getElementById('password').value
+      })
+    });
+    const data = await r.json();
+    if (r.ok) {
+      location.href = '/';
+    } else {
+      err.textContent = data.error || 'Erro ao entrar';
+      err.classList.add('show');
+    }
+  } catch(e) {
+    err.textContent = 'Erro de conexão';
+    err.classList.add('show');
+  } finally {
+    btn.disabled = false; btn.textContent = 'Entrar';
+  }
+};
+</script>
+</body>
+</html>
